@@ -2,174 +2,51 @@
 {% set topbar_mode = 'slim' %}
 {% set show_chat_button = false %}
 {% set current_step = 3 %}
-
 {% block title %}RYTHME — Inscription : Documents (3/5){% endblock %}
-
 {% block content %}
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl">
-    <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-2xl items-start">
-
-      <!-- Left Column: Vertical Stepper (5 steps) -->
-      {% include "partials/stepper.html" %}
-
-      <!-- Right Column: Main Area -->
-      <section class="flex flex-col gap-xl min-w-0">
-
-        <!-- Page Header -->
-        <header class="flex flex-col gap-sm">
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">Dépose tes cours et ton emploi du temps</h1>
-          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted text-pretty">PDF, Word ou image. Tu peux ajouter un module sans fichier.</p>
-        </header>
-
-        <!-- Three Stacked Document Blocks -->
-        <div class="flex flex-col gap-lg">
-
-          <!-- Block 1: Emploi du temps -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
-            <header>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Emploi du temps</h2>
-            </header>
-
-            <label class="bg-cream border border-dashed border-navy-32 rounded p-md flex items-center justify-between gap-md cursor-pointer hover:border-navy hover:bg-navy-8 transition-colors duration-state-change ease-state-change">
-              <span class="flex items-center gap-sm">
-                <span class="material-symbols-outlined text-[20px] text-navy" aria-hidden="true">upload_file</span>
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Déposer un fichier ici ou parcourir</span>
-              </span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">PDF, PNG, JPG</span>
-              <input type="file" class="sr-only" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
-            </label>
-
-            <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="divide-y divide-navy-16 border-t border-navy-16">
-              <li class="py-sm flex items-center justify-between gap-md">
-                <div class="flex items-center gap-sm min-w-0">
-                  <span class="material-symbols-outlined text-[18px] text-navy-muted shrink-0" aria-hidden="true">image</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-ink truncate">emploi_du_temps_S1.png</span>
-                </div>
-                <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
-                  <span>Lu</span>
-                </span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Block 2: Programme de la formation par semestre -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
-            <header>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Programme de la formation par semestre</h2>
-            </header>
-
-            <label class="bg-cream border border-dashed border-navy-32 rounded p-md flex items-center justify-between gap-md cursor-pointer hover:border-navy hover:bg-navy-8 transition-colors duration-state-change ease-state-change">
-              <span class="flex items-center gap-sm">
-                <span class="material-symbols-outlined text-[20px] text-navy" aria-hidden="true">upload_file</span>
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Déposer un fichier ici ou parcourir</span>
-              </span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">PDF, Word</span>
-              <input type="file" class="sr-only" accept=".pdf,.doc,.docx">
-            </label>
-
-            <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="divide-y divide-navy-16 border-t border-navy-16">
-              <li class="py-sm flex items-center justify-between gap-md">
-                <div class="flex items-center gap-sm min-w-0">
-                  <span class="material-symbols-outlined text-[18px] text-navy-muted shrink-0" aria-hidden="true">description</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-ink truncate">programme_GBD2.pdf</span>
-                </div>
-                <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
-                  <span>Lu</span>
-                </span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Block 3: Cours -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
-            <header>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Cours</h2>
-            </header>
-
-            <label class="bg-cream border border-dashed border-navy-32 rounded p-md flex items-center justify-between gap-md cursor-pointer hover:border-navy hover:bg-navy-8 transition-colors duration-state-change ease-state-change">
-              <span class="flex items-center gap-sm">
-                <span class="material-symbols-outlined text-[20px] text-navy" aria-hidden="true">upload_file</span>
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Déposer un ou plusieurs cours ici ou parcourir</span>
-              </span>
-              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">PDF, Word, image</span>
-              <input type="file" class="sr-only" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
-            </label>
-
-            <ul id="courses-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-navy-16 border-t border-navy-16">
-              <li class="py-sm flex items-center justify-between gap-md">
-                <div class="flex items-center gap-sm min-w-0">
-                  <span class="material-symbols-outlined text-[18px] text-navy-muted shrink-0" aria-hidden="true">description</span>
-                  <div class="flex flex-col gap-xs min-w-0">
-                    <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Probabilités et statistiques</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted truncate">probabilites_statistiques_S1.pdf</span>
-                  </div>
-                </div>
-                <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
-                  <span>Lu</span>
-                </span>
-              </li>
-
-              <li class="py-sm flex items-center justify-between gap-md">
-                <div class="flex items-center gap-sm min-w-0">
-                  <span class="material-symbols-outlined text-[18px] text-navy-muted shrink-0" aria-hidden="true">description</span>
-                  <div class="flex flex-col gap-xs min-w-0">
-                    <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Bases de données avancées</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted truncate">bases_donnees_avancees_S1.pdf</span>
-                  </div>
-                </div>
-                <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
-                  <span>Lu</span>
-                </span>
-              </li>
-
-              <li class="py-sm flex items-center justify-between gap-md">
-                <div class="flex items-center gap-sm min-w-0">
-                  <span class="material-symbols-outlined text-[18px] text-navy-muted shrink-0" aria-hidden="true">description</span>
-                  <div class="flex flex-col gap-xs min-w-0">
-                    <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Algorithmique</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted truncate">algorithmique_S1.pdf</span>
-                  </div>
-                </div>
-                <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-navy-muted shrink-0">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                  <span>En attente</span>
-                </span>
-              </li>
-            </ul>
-
-            <footer class="pt-sm border-t border-navy-16 flex flex-col gap-sm">
-              <div>
-                <button id="add-module-btn" type="button" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded-sm transition-colors duration-state-change ease-state-change">Ajouter un module sans fichier</button>
-              </div>
-
-              <form id="add-module-form" class="hidden items-center gap-sm pt-xs">
-                <input id="new-module-input" type="text" placeholder="Nom du module (ex. Réseaux)" class="flex-1 h-10 px-md rounded border border-navy-16 bg-cream text-ink font-body text-body-md placeholder:text-navy-56 focus:border-navy focus:ring-1 focus:ring-navy">
-                <button type="submit" class="inline-flex items-center justify-center h-10 px-md rounded bg-navy text-on-navy font-label text-label-md hover:bg-navy-muted transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-md">Ajouter</span>
-                </button>
-              </form>
-            </footer>
-          </article>
-
-        </div>
-
-        <!-- Bottom Action Row -->
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl">
+  <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-2xl items-start">
+    {% include "partials/stepper.html" %}
+    <section class="flex flex-col gap-xl min-w-0">
+      <header class="flex flex-col gap-sm">
+        <h1 class="font-headline text-headline-lg text-ink">Dépose tes cours et ton emploi du temps</h1>
+        <p class="font-body text-body-md text-navy-muted">PDF, Word ou image. Tu peux aussi ajouter un module sans fichier.</p>
+      </header>
+      <form method="post" action="/inscription/3" enctype="multipart/form-data" class="flex flex-col gap-lg">
+        {% for kind, label, field in [('schedule', 'Emploi du temps', 'schedule_file'), ('curriculum', 'Programme de la formation', 'curriculum_file'), ('course', 'Cours', 'course_files')] %}
+        <article class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-ink">{{ label }}</h2>
+          <label for="{{ field }}" class="bg-cream border border-dashed border-navy-32 rounded p-md flex items-center justify-between gap-md cursor-pointer">
+            <span class="font-body text-body-md text-ink">{{ 'Choisir un ou plusieurs fichiers' if kind == 'course' else 'Choisir un fichier' }}</span>
+            <span class="font-body text-body-sm text-navy-muted">PDF, Word, PNG, JPG · 15 Mo max.</span>
+          </label>
+          <input id="{{ field }}" name="{{ field }}" type="file" class="font-body text-body-sm text-ink" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" {% if kind == 'course' %}multiple{% endif %}>
+          {% set existing = documents | selectattr('kind', 'equalto', kind) | list %}
+          {% if existing %}
+          <ul class="divide-y divide-navy-16 border-t border-navy-16">
+            {% for document in existing %}<li class="py-sm flex flex-col gap-xs"><span class="font-label text-label-md text-ink">{{ document.extracted.get('filename', document.path) }}</span><span class="font-body text-body-sm text-navy-muted">{{ document.extracted.get('preview', 'Fichier enregistré') }}</span></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
         <div class="pt-md border-t border-navy-16 flex items-center justify-between gap-md">
-          <a href="/tableau-de-bord" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Retour</span>
-          </a>
-
-          <a href="/diagnostic" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg">Continuer</span>
-          </a>
+          <a href="/inscription/2" class="h-10 px-lg inline-flex items-center rounded border border-navy text-navy font-label text-label-lg">Retour</a>
+          <button type="submit" class="h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Continuer</button>
         </div>
-
-      </section>
-    </div>
-  </main>
+      </form>
+      <article class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-ink">Modules de ta formation</h2>
+        <ul id="courses-list" class="divide-y divide-navy-16 border-t border-navy-16">
+          {% for module in modules %}<li class="py-sm flex items-center justify-between gap-md"><span class="font-body text-body-md text-ink">{{ module.name }}</span><span class="font-body text-body-sm text-navy-muted">Semestre {{ module.semester }}</span></li>{% endfor %}
+        </ul>
+        <button id="add-module-btn" type="button" class="self-start font-label text-label-md text-navy underline underline-offset-4">Ajouter un module sans fichier</button>
+        <form id="add-module-form" data-persist="true" method="post" action="/inscription/3/module" class="hidden items-center gap-sm">
+          <label for="new-module-input" class="sr-only">Nom du module</label>
+          <input id="new-module-input" name="name" type="text" required placeholder="Nom du module" class="flex-1 h-10 px-md rounded border border-navy-16 bg-cream text-ink font-body text-body-md">
+          <button type="submit" class="h-10 px-md rounded bg-navy text-on-navy font-label text-label-md">Ajouter</button>
+        </form>
+      </article>
+    </section>
+  </div>
+</main>
 {% endblock %}

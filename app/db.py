@@ -4,8 +4,8 @@ import json
 import hashlib
 import secrets
 from datetime import date, datetime, timezone
-from pathlib import Path
 
+from sqlalchemy import inspect, text
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from app.config import DATABASE_URL, ROOT_DIR
@@ -105,8 +105,21 @@ def hash_password(password: str) -> str:
 
 def init_db() -> None:
     SQLModel.metadata.create_all(engine)
+    if DATABASE_URL.startswith("sqlite"):
+        existing_columns = {column["name"] for column in inspect(engine).get_columns("student")}
+        with engine.begin() as connection:
+            if "current_semester" not in existing_columns:
+                connection.execute(text("ALTER TABLE student ADD COLUMN current_semester INTEGER NOT NULL DEFAULT 1"))
+            if "onboarding_step" not in existing_columns:
+                connection.execute(text("ALTER TABLE student ADD COLUMN onboarding_step INTEGER NOT NULL DEFAULT 0"))
     with Session(engine) as session:
         seed_database(session)
+        demo_student = session.exec(select(Student).order_by(Student.id)).first()
+        if demo_student and not (demo_student.availability or {}).get("fixed_events"):
+            fixture = json.loads((ROOT_DIR / "fixtures" / "seed.json").read_text(encoding="utf-8"))
+            demo_student.availability = {**(demo_student.availability or {}), "fixed_events": fixture["student"]["availability"]["fixed_events"]}
+            session.add(demo_student)
+            session.commit()
 
 
 def reset_demo() -> None:

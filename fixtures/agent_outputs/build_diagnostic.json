@@ -1,0 +1,21 @@
+{
+  "hours": {
+    "late": 3,
+    "useful": 1,
+    "light": 0.5
+  },
+  "categories": {
+    "late": {
+      "reason": "Le programme place {name} au semestre {semester}; des offres du marché demandent cette compétence.",
+      "sources": ["Programme de formation"]
+    },
+    "useful": {
+      "reason": "{name} est au programme de ton semestre {current_semester} et soutient tes projets de formation.",
+      "sources": ["Programme de formation"]
+    },
+    "light": {
+      "reason": "{name} reste à valider dans ta formation; le temps de révision conseillé peut être allégé.",
+      "sources": ["Programme de formation"]
+    }
+  }
+}

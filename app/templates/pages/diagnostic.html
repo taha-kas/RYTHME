@@ -1,207 +1,45 @@
 {% extends "base.html" %}
 {% set topbar_mode = 'slim' %}
 {% set show_chat_button = false %}
-
 {% block title %}RYTHME — Diagnostic de ta formation{% endblock %}
-
 {% block content %}
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg pt-2xl pb-2xl flex flex-col gap-xl">
-
-    <!-- Page Title & Context -->
-    <header class="flex flex-col gap-sm">
-      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">Diagnostic de ta formation</h1>
-      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted text-pretty">Vérifie ce classement. Tu peux le corriger avant la création de ton plan.</p>
-    </header>
-
-    <!-- Section 1: À rattraper en autoformation -->
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl flex flex-col gap-xl">
+  <header class="flex flex-col gap-sm"><h1 class="font-headline text-headline-lg text-ink">Diagnostic de ta formation</h1><p class="font-body text-body-md text-navy-muted">Vérifie ce classement. Tu peux le corriger avant la création de ton plan.</p></header>
+  <form method="post" action="/diagnostic/valider" class="flex flex-col gap-xl">
+    {% for category, heading, border in [('late','À rattraper en autoformation','border-amber'),('useful','Utiles maintenant','border-success'),('light','Effort allégé','border-navy')] %}
+    {% set selected = modules | selectattr('category', 'equalto', category) | list %}
     <section class="pt-lg border-t border-navy-16 flex flex-col gap-md">
-      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink border-l-4 border-amber pl-md">À rattraper en autoformation</h2>
-
-      <div class="w-full overflow-x-auto">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="border-b border-navy-16">
-              <th scope="col" class="py-sm pr-md w-64 font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Module</span>
-              </th>
-              <th scope="col" class="py-sm px-md font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Raison</span>
-              </th>
-              <th scope="col" class="py-sm px-md w-32 font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Sources</span>
-              </th>
-              <th scope="col" class="py-sm pl-md w-44 text-right font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Décision</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-navy-16">
-            <tr>
-              <td class="py-md pr-md align-middle">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Python pour la data</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Programmé au semestre 2, demandé dans la majorité des offres de stage analysées</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-navy underline underline-offset-4 hover:text-navy-muted tabular-nums">Sources (3)</button>
-              </td>
-              <td class="py-md pl-md align-middle text-right">
-                <div role="group" aria-label="Décision pour Python pour la data" class="inline-flex rounded border border-navy-16 bg-surface p-xs gap-xs">
-                  <button type="button" data-toggle-group="python" aria-pressed="true" class="px-sm py-xs rounded-sm bg-navy text-on-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Garder</span>
-                  </button>
-                  <button type="button" data-toggle-group="python" aria-pressed="false" class="px-sm py-xs rounded-sm bg-transparent text-navy-muted hover:text-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Modifier</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <h2 class="font-headline text-headline-md text-ink border-l-4 {{ border }} pl-md">{{ heading }}</h2>
+      {% if selected %}
+      <div class="w-full overflow-x-auto"><table class="w-full border-collapse text-left">
+        <thead><tr class="border-b border-navy-16"><th scope="col" class="py-sm pr-md font-label text-label-sm text-navy-muted">Module</th><th scope="col" class="py-sm px-md font-label text-label-sm text-navy-muted">Raison et sources</th><th scope="col" class="py-sm pl-md text-right font-label text-label-sm text-navy-muted">Décision</th></tr></thead>
+        <tbody class="divide-y divide-navy-16">
+        {% for module in selected %}
+        <tr>
+          <td class="py-md pr-md align-top"><span class="font-label text-label-md text-ink">{{ module.name }}</span>{% if module.school_required %}<span class="block font-body text-body-sm text-navy-muted">Module de formation obligatoire</span>{% endif %}</td>
+          <td class="py-md px-md align-top"><p class="font-body text-body-md text-ink">{{ module.reason }}</p><p class="mt-xs font-body text-body-sm text-navy-muted">Sources : {{ module.sources | join(' · ') }}</p></td>
+          <td class="py-md pl-md align-top text-right">
+            <input type="hidden" name="decision_{{ module.module_id }}" value="keep">
+            <div role="group" aria-label="Décision pour {{ module.name }}" class="inline-flex rounded border border-navy-16 bg-surface p-xs gap-xs">
+              <button type="button" data-toggle-group="{{ module.module_id }}" data-decision="keep" aria-pressed="true" class="px-sm py-xs rounded-sm bg-navy text-on-navy font-label text-label-sm">Garder</button>
+              <button type="button" data-toggle-group="{{ module.module_id }}" data-decision="modify" aria-pressed="false" class="px-sm py-xs rounded-sm bg-transparent text-navy-muted font-label text-label-sm">Modifier</button>
+            </div>
+            <label for="category-{{ module.module_id }}" class="block mt-sm text-left font-body text-body-sm text-navy-muted">Classement choisi</label>
+            <select id="category-{{ module.module_id }}" name="category_{{ module.module_id }}" class="mt-xs max-w-56 h-9 rounded border border-navy-16 bg-surface px-sm font-body text-body-sm">
+              <option value="late" {% if module.category == 'late' %}selected{% endif %}>Autoformation à rattraper</option>
+              <option value="useful" {% if module.category == 'useful' %}selected{% endif %}>Utile maintenant</option>
+              <option value="light" {% if module.category == 'light' %}selected{% endif %}>Effort allégé</option>
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% else %}<p class="font-body text-body-md text-navy-muted">Aucun module dans cette catégorie.</p>{% endif %}
     </section>
-
-    <!-- Section 2: Utiles maintenant -->
-    <section class="pt-lg border-t border-navy-16 flex flex-col gap-md">
-      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink border-l-4 border-success pl-md">Utiles maintenant</h2>
-
-      <div class="w-full overflow-x-auto">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="border-b border-navy-16">
-              <th scope="col" class="py-sm pr-md w-64 font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Module</span>
-              </th>
-              <th scope="col" class="py-sm px-md font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Raison</span>
-              </th>
-              <th scope="col" class="py-sm px-md w-32 font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Sources</span>
-              </th>
-              <th scope="col" class="py-sm pl-md w-44 text-right font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Décision</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-navy-16">
-            <tr>
-              <td class="py-md pr-md align-middle">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Bases de données avancées</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Prérequis direct pour les projets de semestre 1 et les stages en data</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-navy underline underline-offset-4 hover:text-navy-muted tabular-nums">Sources (2)</button>
-              </td>
-              <td class="py-md pl-md align-middle text-right">
-                <div role="group" aria-label="Décision pour Bases de données avancées" class="inline-flex rounded border border-navy-16 bg-surface p-xs gap-xs">
-                  <button type="button" data-toggle-group="bdd" aria-pressed="true" class="px-sm py-xs rounded-sm bg-navy text-on-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Garder</span>
-                  </button>
-                  <button type="button" data-toggle-group="bdd" aria-pressed="false" class="px-sm py-xs rounded-sm bg-transparent text-navy-muted hover:text-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Modifier</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="py-md pr-md align-middle">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Probabilités et statistiques</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Socle utilisé en analyse de données et en évaluation de modèles</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-navy underline underline-offset-4 hover:text-navy-muted tabular-nums">Sources (2)</button>
-              </td>
-              <td class="py-md pl-md align-middle text-right">
-                <div role="group" aria-label="Décision pour Probabilités et statistiques" class="inline-flex rounded border border-navy-16 bg-surface p-xs gap-xs">
-                  <button type="button" data-toggle-group="proba" aria-pressed="true" class="px-sm py-xs rounded-sm bg-navy text-on-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Garder</span>
-                  </button>
-                  <button type="button" data-toggle-group="proba" aria-pressed="false" class="px-sm py-xs rounded-sm bg-transparent text-navy-muted hover:text-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Modifier</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Section 3: Effort allégé -->
-    <section class="pt-lg border-t border-navy-16 flex flex-col gap-md">
-      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink border-l-4 border-navy-muted pl-md">Effort allégé</h2>
-
-      <div class="w-full overflow-x-auto">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr class="border-b border-navy-16">
-              <th scope="col" class="py-sm pr-md w-64 font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Module</span>
-              </th>
-              <th scope="col" class="py-sm px-md font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Raison</span>
-              </th>
-              <th scope="col" class="py-sm px-md w-32 font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Sources</span>
-              </th>
-              <th scope="col" class="py-sm pl-md w-44 text-right font-label text-label-sm text-navy-muted">
-                <span data-design-text-token="label-sm">Décision</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-navy-16">
-            <tr>
-              <td class="py-md pr-md align-middle">
-                <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Réseaux</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Module à valider à l'école, temps conseillé réduit</span>
-              </td>
-              <td class="py-md px-md align-middle">
-                <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-navy underline underline-offset-4 hover:text-navy-muted tabular-nums">Sources (1)</button>
-              </td>
-              <td class="py-md pl-md align-middle text-right">
-                <div role="group" aria-label="Décision pour Réseaux" class="inline-flex rounded border border-navy-16 bg-surface p-xs gap-xs">
-                  <button type="button" data-toggle-group="reseaux" aria-pressed="true" class="px-sm py-xs rounded-sm bg-navy text-on-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Garder</span>
-                  </button>
-                  <button type="button" data-toggle-group="reseaux" aria-pressed="false" class="px-sm py-xs rounded-sm bg-transparent text-navy-muted hover:text-navy font-label text-label-sm transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-sm">Modifier</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Note under tables -->
-    <p data-design-text-token="body-sm" class="pt-md border-t border-navy-16 font-body text-body-sm text-navy-muted">
-      Aucun module n'est à abandonner : seul le temps conseillé change.
-    </p>
-
-  </main>
-{% endblock %}
-
-{% block footer %}
-  <!-- Bottom Bar -->
-  <footer class="w-full mt-auto bg-cream border-t border-navy-16">
-    <div class="max-w-[1120px] mx-auto px-lg h-16 flex items-center justify-between gap-md">
-      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-        <span data-design-text-token="label-lg">Corriger</span>
-      </button>
-
-      <a href="/plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-        <span data-design-text-token="label-lg">Valider le diagnostic</span>
-      </a>
-    </div>
-  </footer>
+    {% endfor %}
+    <p class="font-body text-body-sm text-navy-muted">Les modules de l’école et les examens restent dans ta formation. Tu gardes la main sur le classement et le planning proposé.</p>
+    <footer class="pt-md border-t border-navy-16 flex justify-end"><button type="submit" class="h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Valider le diagnostic</button></footer>
+  </form>
+</main>
 {% endblock %}

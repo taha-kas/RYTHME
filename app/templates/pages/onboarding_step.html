@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set topbar_mode = 'slim' %}
+{% set show_chat_button = false %}
+{% block title %}RYTHME — Inscription : étape {{ current_step }}/5{% endblock %}
+{% block content %}
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl">
+  <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-2xl items-start">
+    {% include "partials/stepper.html" %}
+    <section class="flex flex-col gap-xl min-w-0">
+      {% if current_step == 1 %}
+      <header class="flex flex-col gap-sm"><h1 class="font-headline text-headline-lg text-ink">Ton identité</h1><p class="font-body text-body-md text-navy-muted">Ces informations servent à personnaliser ton espace.</p></header>
+      <form method="post" action="/inscription/1" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+        <label for="name" class="font-label text-label-md text-ink">Nom complet</label><input id="name" name="name" required value="{{ student.name }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <label for="email" class="font-label text-label-md text-ink">Adresse e-mail</label><input id="email" name="email" type="email" required value="{{ student.email }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <button class="self-end h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Continuer</button>
+      </form>
+      {% elif current_step == 2 %}
+      <header class="flex flex-col gap-sm"><h1 class="font-headline text-headline-lg text-ink">Ta formation</h1><p class="font-body text-body-md text-navy-muted">Précise ta filière et ton temps de trajet.</p></header>
+      <form method="post" action="/inscription/2" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+        <label for="program" class="font-label text-label-md text-ink">Filière</label><input id="program" name="program" required value="{{ student.program }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <label for="school" class="font-label text-label-md text-ink">Établissement</label><input id="school" name="school" required value="{{ student.school }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <label for="current_semester" class="font-label text-label-md text-ink">Semestre actuel</label><input id="current_semester" name="current_semester" type="number" min="1" value="{{ student.current_semester }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <label for="commute_mode" class="font-label text-label-md text-ink">Mode de trajet</label><input id="commute_mode" name="commute_mode" value="{{ student.commute_mode }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <label for="commute_minutes" class="font-label text-label-md text-ink">Durée du trajet (minutes)</label><input id="commute_minutes" name="commute_minutes" type="number" min="0" value="{{ student.commute_minutes }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <label for="internship_city" class="font-label text-label-md text-ink">Ville recherchée pour un stage</label><input id="internship_city" name="internship_city" value="{{ student.internship_need.get('city', 'Casablanca') }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <button class="self-end h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Continuer</button>
+      </form>
+      {% elif current_step == 4 %}
+      <header class="flex flex-col gap-sm"><h1 class="font-headline text-headline-lg text-ink">Tes disponibilités</h1><p class="font-body text-body-md text-navy-muted">Le dimanche reste réservé au repos.</p></header>
+      <form method="post" action="/inscription/4" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+        <fieldset class="flex flex-col gap-sm"><legend class="font-label text-label-md text-ink">Jours disponibles</legend>
+          {% for day in [('lundi','Lundi'),('mardi','Mardi'),('mercredi','Mercredi'),('jeudi','Jeudi'),('vendredi','Vendredi'),('samedi','Samedi')] %}
+          <label class="inline-flex items-center gap-sm font-body text-body-md text-ink"><input type="checkbox" name="weekdays" value="{{ day[0] }}" {% if day[0] in (student.availability.get('weekdays', ['lundi','mardi','mercredi','jeudi','vendredi','samedi'])) %}checked{% endif %}>{{ day[1] }}</label>
+          {% endfor %}
+        </fieldset>
+        <div class="grid grid-cols-2 gap-md"><div class="flex flex-col gap-xs"><label for="study_start" class="font-label text-label-md text-ink">Début possible</label><input id="study_start" name="study_start" type="time" value="{{ student.availability.get('study_start','08:00') }}" class="h-10 px-md rounded border border-navy-16 bg-cream"></div><div class="flex flex-col gap-xs"><label for="study_end" class="font-label text-label-md text-ink">Fin souhaitée</label><input id="study_end" name="study_end" type="time" value="{{ student.availability.get('study_end','21:00') }}" class="h-10 px-md rounded border border-navy-16 bg-cream"></div></div>
+        <label for="weekly_study_hours" class="font-label text-label-md text-ink">Heures d’étude personnelle souhaitées par semaine</label><input id="weekly_study_hours" name="weekly_study_hours" type="number" min="1" max="30" value="{{ student.availability.get('weekly_study_hours',8) }}" class="h-10 px-md rounded border border-navy-16 bg-cream">
+        <fieldset class="flex flex-col gap-sm border-t border-navy-16 pt-md"><legend class="font-label text-label-md text-ink">Activité extra-scolaire (facultative)</legend><label for="extracurricular_name" class="font-body text-body-sm text-navy-muted">Nom de l’activité</label><input id="extracurricular_name" name="extracurricular_name" value="{{ student.extracurricular.get('name','') }}" class="h-10 px-md rounded border border-navy-16 bg-cream"><div class="grid grid-cols-3 gap-sm"><div class="flex flex-col gap-xs"><label for="extracurricular_weekday" class="font-body text-body-sm text-navy-muted">Jour</label><select id="extracurricular_weekday" name="extracurricular_weekday" class="h-10 px-sm rounded border border-navy-16 bg-cream"><option value="">Choisir</option>{% for day in [('0','Lundi'),('1','Mardi'),('2','Mercredi'),('3','Jeudi'),('4','Vendredi'),('5','Samedi')] %}<option value="{{ day[0] }}" {% if student.extracurricular.get('weekday') == day[0]|int %}selected{% endif %}>{{ day[1] }}</option>{% endfor %}</select></div><div class="flex flex-col gap-xs"><label for="extracurricular_start" class="font-body text-body-sm text-navy-muted">Début</label><input id="extracurricular_start" name="extracurricular_start" type="time" value="{{ student.extracurricular.get('start','') }}" class="h-10 px-sm rounded border border-navy-16 bg-cream"></div><div class="flex flex-col gap-xs"><label for="extracurricular_end" class="font-body text-body-sm text-navy-muted">Fin</label><input id="extracurricular_end" name="extracurricular_end" type="time" value="{{ student.extracurricular.get('end','') }}" class="h-10 px-sm rounded border border-navy-16 bg-cream"></div></div></fieldset>
+        <p class="font-body text-body-sm text-navy-muted">Sommeil protégé : 23 h à 7 h. Une journée complète de repos est prévue le dimanche.</p>
+        <button class="self-end h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Continuer</button>
+      </form>
+      {% elif current_step == 5 %}
+      <header class="flex flex-col gap-sm"><h1 class="font-headline text-headline-lg text-ink">Vérifie tes informations</h1><p class="font-body text-body-md text-navy-muted">Après ton accord, l’analyse préparera un diagnostic que tu pourras corriger.</p></header>
+      <section class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md"><h2 class="font-headline text-headline-md text-ink">Formation</h2><p class="font-body text-body-md text-ink">{{ student.program }} · {{ student.school }} · semestre {{ student.current_semester }}</p><h2 class="font-headline text-headline-md text-ink">Modules</h2><ul class="list-disc pl-lg">{% for module in modules %}<li class="font-body text-body-md text-ink">{{ module.name }} · semestre {{ module.semester }}</li>{% endfor %}</ul><h2 class="font-headline text-headline-md text-ink">Documents et emploi du temps</h2><ul class="list-disc pl-lg">{% for document in documents %}<li class="font-body text-body-md text-ink">{{ document.extracted.get('filename', document.path) }} — {{ document.kind }}{% if document.extracted.get('preview') %}<span class="block text-body-sm text-navy-muted">{{ document.extracted.get('preview')[:180] }}</span>{% endif %}</li>{% else %}<li class="font-body text-body-md text-navy-muted">Aucun fichier ajouté; tu peux poursuivre avec les modules connus.</li>{% endfor %}</ul></section>
+      <form method="post" action="/inscription/5" class="flex justify-end"><button class="h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Lancer l’analyse</button></form>
+      {% endif %}
+      {% if current_step in [1, 2, 4] %}<a href="/tableau-de-bord" class="self-start font-label text-label-md text-navy underline underline-offset-4">Quitter l’inscription</a>{% endif %}
+    </section>
+  </div>
+</main>
+{% endblock %}

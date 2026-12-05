@@ -20,6 +20,8 @@ class Student(SQLModel, table=True):
     internship_need: dict = Field(default_factory=dict, sa_column=Column(JSON))
     availability: dict = Field(default_factory=dict, sa_column=Column(JSON))
     tree_enabled: bool = True
+    current_semester: int = 1
+    onboarding_step: int = 0
 
 
 class Document(SQLModel, table=True):

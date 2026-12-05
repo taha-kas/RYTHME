@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set topbar_mode = 'slim' %}
+{% set show_chat_button = false %}
+{% block title %}RYTHME — Analyse en cours{% endblock %}
+{% block content %}
+<main class="flex-1 w-full max-w-[760px] mx-auto px-lg py-3xl flex flex-col gap-xl" data-analysis-job="{{ job.id }}">
+  <header class="flex flex-col gap-sm"><h1 class="font-headline text-headline-lg text-ink">Analyse de ton parcours</h1><p class="font-body text-body-md text-navy-muted">Tu peux quitter cette page et revenir plus tard.</p></header>
+  <section class="bg-surface border border-navy-16 rounded p-xl flex flex-col gap-lg" aria-live="polite">
+    <p id="analysis-status" class="font-label text-label-lg text-navy">{{ 'Analyse en cours…' if job.status in ['pending','running'] else ('Analyse terminée.' if job.status == 'complete' else 'Analyse interrompue.') }}</p>
+    <ol id="analysis-steps" class="border-t border-navy-16 divide-y divide-navy-16">
+      {% for step in job.steps %}<li class="py-md flex items-center justify-between gap-md"><span class="font-body text-body-md text-ink">{{ step.label }}</span><span data-step-status class="font-label text-label-sm text-navy-muted">{{ {'done':'Terminé','running':'En cours','pending':'À venir','failed':'À reprendre'}[step.status] }}</span></li>{% endfor %}
+    </ol>
+    <a id="diagnostic-link" href="/diagnostic" class="{% if job.status != 'complete' %}hidden{% endif %} self-start h-10 px-lg inline-flex items-center rounded bg-navy text-on-navy font-label text-label-lg">Vérifier le diagnostic</a>
+  </section>
+</main>
+{% endblock %}
+{% block scripts_extra %}
+<script>
+(() => {
+  const root = document.querySelector('[data-analysis-job]');
+  const jobId = root.dataset.analysisJob;
+  const list = document.getElementById('analysis-steps');
+  const status = document.getElementById('analysis-status');
+  const link = document.getElementById('diagnostic-link');
+  async function update() {
+    const response = await fetch(`/api/jobs/${jobId}`);
+    if (!response.ok) return;
+    const job = await response.json();
+    list.replaceChildren(...job.steps.map((step) => {
+      const item = document.createElement('li');
+      item.className = 'py-md flex items-center justify-between gap-md';
+      const label = document.createElement('span');
+      label.className = 'font-body text-body-md text-ink';
+      label.textContent = step.label;
+      const state = document.createElement('span');
+      state.className = 'font-label text-label-sm text-navy-muted';
+      state.textContent = ({done:'Terminé', running:'En cours', pending:'À venir', failed:'À reprendre'})[step.status] || step.status;
+      item.append(label, state);
+      return item;
+    }));
+    if (job.status === 'complete') {
+      status.textContent = 'Analyse terminée.';
+      link.classList.remove('hidden');
+      return;
+    }
+    if (job.status === 'failed') {
+      status.textContent = 'L’analyse a rencontré un problème. Reviens à l’inscription pour la relancer.';
+      return;
+    }
+    status.textContent = 'Analyse en cours…';
+    window.setTimeout(update, 2000);
+  }
+  if (!link.classList.contains('hidden')) return;
+  window.setTimeout(update, 2000);
+})();
+</script>
+{% endblock %}

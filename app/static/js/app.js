@@ -15,11 +15,14 @@
           peer.classList.add('bg-transparent', 'text-navy-muted', 'hover:text-navy');
         }
       });
+      const decisionInput = document.querySelector('input[name="decision_' + group + '"]');
+      if (decisionInput && btn.dataset.decision) decisionInput.value = btn.dataset.decision;
     });
   });
 
   // Plan view segmented control (Semaine / Mois / Liste)
   const viewButtons = document.querySelectorAll('[data-plan-view]');
+  const planViews = document.querySelectorAll('[data-plan-content]');
   viewButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       viewButtons.forEach(function (peer) {
@@ -32,6 +35,11 @@
           peer.classList.remove('bg-navy', 'text-on-navy');
           peer.classList.add('bg-transparent', 'text-navy-muted', 'hover:text-navy');
         }
+      });
+      planViews.forEach(function (view) {
+        const activeView = view.dataset.planContent === btn.dataset.planView;
+        view.classList.toggle('hidden', !activeView);
+        if (view.dataset.planContent === 'liste') view.classList.toggle('flex', activeView);
       });
     });
   });
@@ -120,7 +128,7 @@
       }
     });
 
-    addForm.addEventListener('submit', function (e) {
+    if (addForm.dataset.persist !== 'true') addForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const name = moduleInput.value.trim();
       if (!name) return;
