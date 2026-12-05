@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% set active_nav = 'quiz' %}
+
+{% block title %}RYTHME — Quiz : résultats{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl flex flex-col gap-2xl">
+
+    <!-- Page Title & Subtitle -->
+    <header class="flex flex-col gap-xs">
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Quiz : résultats</h1>
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Python, compréhensions de listes</p>
+    </header>
+
+    <!-- One Centered White Card -->
+    <section class="w-full max-w-xl mx-auto">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-navy-16 rounded p-xl flex flex-col gap-xl">
+        <!-- Circular Progress Ring in Green (75%) -->
+        <div class="flex flex-col items-center gap-sm pt-sm">
+          <div class="relative w-32 h-32 flex items-center justify-center" role="img" aria-label="Score 75 pour cent, 6 sur 8">
+            <svg class="w-32 h-32" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#ECEFF5" stroke-width="8"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#17724A" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="81.68" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">75 %</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-navy-muted tabular-nums">6 / 8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Sujets à revoir -->
+        <div class="flex flex-col gap-md pt-md border-t border-navy-16">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Sujets à revoir</h2>
+
+          <ul class="divide-y divide-navy-16 border-t border-navy-16">
+            <li class="py-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">
+                <span class="font-medium">Clause if / else dans une compréhension :</span> <span class="text-error font-medium">2 erreurs</span> sur l'ordre de la condition ternaire
+              </p>
+            </li>
+            <li class="py-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">
+                <span class="font-medium">Générateurs ou listes en compréhension :</span> à revoir avant de manipuler de gros fichiers
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Actions -->
+        <footer class="pt-md border-t border-navy-16 flex flex-wrap items-center justify-between gap-md">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Refaire le quiz</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Générer des exercices ciblés</span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+{% endblock %}

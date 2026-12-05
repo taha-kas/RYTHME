@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set active_nav = 'courses' %}
+
+{% block title %}RYTHME — Cours{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl flex flex-col gap-xl">
+
+    <!-- Page Title + Right Primary Button -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Cours</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">2e année Big Data · ENSA Berrechid</p>
+      </div>
+
+      <a href="/cours/1/chapitre/3" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream shrink-0 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Reprendre Python pour la data</span>
+      </a>
+    </header>
+
+    <!-- Two Text Tabs -->
+    <div role="tablist" aria-label="Filtrer les cours" class="flex items-center gap-xl border-b border-navy-16">
+      <button type="button" role="tab" aria-selected="true" data-course-tab="semestre" class="pb-sm -mb-px border-b-2 border-navy font-label text-label-lg text-navy transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Ce semestre</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-course-tab="autoformation" class="pb-sm -mb-px border-b-2 border-transparent font-label text-label-lg text-navy-muted hover:text-navy transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Autoformation</span>
+      </button>
+    </div>
+
+    <!-- Grid of 6 Module Cards, 3 per row -->
+    <section aria-label="Liste des modules" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+      {% set module_cards = [
+        {'category': 'autoformation', 'origin_label': 'Autoformation', 'title': 'Python pour la data', 'meta': '6 chapitres · 8 exercices', 'progress': 45, 'href': '/cours/1/chapitre/3'},
+        {'category': 'ecole', 'origin_label': 'École', 'title': 'Probabilités et statistiques', 'meta': '6 chapitres · 8 exercices', 'progress': 75, 'href': '/cours/2/chapitre/3'},
+        {'category': 'ecole', 'origin_label': 'École', 'title': 'Bases de données avancées', 'meta': '6 chapitres · 8 exercices', 'progress': 60, 'href': '/cours/3/chapitre/3'},
+        {'category': 'ecole', 'origin_label': 'École', 'title': 'Algorithmique', 'meta': '6 chapitres · 8 exercices', 'progress': 50, 'href': '/cours/4/chapitre/3'},
+        {'category': 'ecole', 'origin_label': 'École', 'title': 'Réseaux', 'meta': '6 chapitres · 8 exercices', 'progress': 30, 'href': '/cours/5/chapitre/3'},
+        {'category': 'ecole', 'origin_label': 'École', 'title': "Systèmes d'exploitation", 'meta': '6 chapitres · 8 exercices', 'progress': 55, 'href': '/cours/6/chapitre/3'}
+      ] %}
+      {% for card in module_cards %}
+        {% include "partials/module_card.html" %}
+      {% endfor %}
+    </section>
+
+  </main>
+{% endblock %}

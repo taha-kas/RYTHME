@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% set active_nav = 'plan' %}
+
+{% block title %}{% if drawer_open %}RYTHME — Plan : Un imprévu ?{% else %}RYTHME — Plan{% endif %}{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl flex flex-col gap-lg">
+
+    <!-- Page Title + Right Controls -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Plan</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Semaine du 30 novembre au 6 décembre 2026</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-md">
+        <!-- Segmented Control: Semaine / Mois / Liste -->
+        <div role="group" aria-label="Vue du plan" class="inline-flex rounded border border-navy-16 bg-surface p-xs gap-xs">
+          <button type="button" data-plan-view="semaine" aria-pressed="true" class="h-8 px-md rounded-sm bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Semaine</span>
+          </button>
+          <button type="button" data-plan-view="mois" aria-pressed="false" class="h-8 px-md rounded-sm bg-transparent text-navy-muted hover:text-navy font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Mois</span>
+          </button>
+          <button type="button" data-plan-view="liste" aria-pressed="false" class="h-8 px-md rounded-sm bg-transparent text-navy-muted hover:text-navy font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Liste</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Exporter (.ics)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Small Legend under the title -->
+    <div aria-label="Légende des créneaux" class="flex flex-wrap items-center gap-x-lg gap-y-sm py-sm border-y border-navy-16">
+      <div class="inline-flex items-center gap-sm">
+        <span class="w-4 h-3 rounded-sm bg-navy inline-block shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">École</span>
+      </div>
+      <div class="inline-flex items-center gap-sm">
+        <span class="w-4 h-3 rounded-sm bg-amber-25 border-2 border-amber inline-block shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Autoformation</span>
+      </div>
+      <div class="inline-flex items-center gap-sm">
+        <span class="w-4 h-3 rounded-sm bg-navy-16 inline-block shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Révision et exercices</span>
+      </div>
+      <div class="inline-flex items-center gap-sm">
+        <span class="w-4 h-3 rounded-sm bg-indigo-15 border-l-4 border-indigo inline-block shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Projet</span>
+      </div>
+      <div class="inline-flex items-center gap-sm">
+        <span class="w-4 h-3 rounded-sm border border-dotted border-navy bg-transparent inline-block shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Trajet</span>
+      </div>
+      <div class="inline-flex items-center gap-sm">
+        <span class="w-4 h-3 rounded-sm bg-navy-8 inline-block shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Repos</span>
+      </div>
+    </div>
+
+    <!-- Weekly Calendar Grid (Monday to Sunday, 07:30 to 20:00) -->
+    <section aria-label="Calendrier hebdomadaire" class="bg-surface border border-navy-16 rounded overflow-x-auto">
+      <div class="min-w-[960px]">
+
+        <!-- Day Headers -->
+        <div class="grid grid-cols-[64px_repeat(7,1fr)] border-b border-navy-16">
+          <div class="py-sm px-sm border-r border-navy-16"></div>
+          <div class="py-sm px-sm text-center border-r border-navy-16">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Lundi 30</span>
+          </div>
+          <div class="py-sm px-sm text-center border-r border-navy-16">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Mardi 1</span>
+          </div>
+          <div class="py-sm px-sm text-center border-r border-navy-16">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Mercredi 2</span>
+          </div>
+          <div class="py-sm px-sm text-center border-r border-navy-16">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Jeudi 3</span>
+          </div>
+          <div class="py-sm px-sm text-center border-r border-navy-16">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Vendredi 4</span>
+          </div>
+          <div class="py-sm px-sm text-center border-r border-navy-16 bg-navy text-on-navy border-b-[3px] border-amber">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-navy">Samedi 5</span>
+          </div>
+          <div class="py-sm px-sm text-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Dimanche 6</span>
+          </div>
+        </div>
+
+        <!-- Time Grid Body (07:30 to 20:00 = 600px, 48px/hour) -->
+        <div class="grid grid-cols-[64px_repeat(7,1fr)] relative" style="height: 600px;">
+
+          <!-- Time Axis -->
+          <div class="relative border-r border-navy-16 bg-cream">
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 16px;">08:00</span>
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 112px;">10:00</span>
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 208px;">12:00</span>
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 304px;">14:00</span>
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 400px;">16:00</span>
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 496px;">18:00</span>
+            <span data-design-text-token="label-sm" class="absolute right-sm font-label text-label-sm text-navy-muted tabular-nums" style="top: 580px;">20:00</span>
+          </div>
+
+          <!-- Lundi 30 -->
+          <div class="relative border-r border-navy-16">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- Trajet 07:30-08:30 -->
+            <div class="absolute inset-x-xs rounded-sm border border-dotted border-navy px-sm py-xs flex flex-col justify-center overflow-hidden" style="top: 2px; height: 44px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink leading-tight">Trajet</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted tabular-nums leading-tight">07:30–08:30</span>
+            </div>
+
+            <!-- Probabilités (École) 08:30-10:30 -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy text-on-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 48px; height: 94px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-navy leading-snug">Probabilités</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy opacity-80 tabular-nums leading-tight">École · 08:30–10:30</span>
+            </div>
+
+            <!-- Python chapitre 2 (Autoformation) 18:00-19:30 -->
+            <div class="absolute inset-x-xs rounded-sm bg-amber-25 border-2 border-amber text-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 504px; height: 70px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy leading-snug">Python chapitre 2</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy tabular-nums leading-tight">Autoformation · 18:00–19:30</span>
+            </div>
+          </div>
+
+          <!-- Mardi 1 -->
+          <div class="relative border-r border-navy-16">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- Trajet 07:30-08:30 -->
+            <div class="absolute inset-x-xs rounded-sm border border-dotted border-navy px-sm py-xs flex flex-col justify-center overflow-hidden" style="top: 2px; height: 44px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink leading-tight">Trajet</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted tabular-nums leading-tight">07:30–08:30</span>
+            </div>
+
+            <!-- École 08:30-12:30 -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy text-on-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 48px; height: 190px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-navy leading-snug">École</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy opacity-80 tabular-nums leading-tight">08:30–12:30</span>
+            </div>
+
+            <!-- Révision Probabilités 17:00-18:00 -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy-16 text-ink px-sm py-0.5 flex flex-col justify-center overflow-hidden" style="top: 456px; height: 46px;">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink leading-tight truncate">Révision Probabilités</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy tabular-nums leading-tight">17:00–18:00</span>
+            </div>
+          </div>
+
+          <!-- Mercredi 2 -->
+          <div class="relative border-r border-navy-16">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- TD Bases de données (École) 14:00-16:00 -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy text-on-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 312px; height: 94px;">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy leading-snug">TD Bases de données</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy opacity-80 tabular-nums leading-tight">École · 14:00–16:00</span>
+            </div>
+
+            <!-- Python chapitre 3 (Autoformation) 18:00-19:30 -->
+            <div class="absolute inset-x-xs rounded-sm bg-amber-25 border-2 border-amber text-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 504px; height: 70px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy leading-snug">Python chapitre 3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy tabular-nums leading-tight">Autoformation · 18:00–19:30</span>
+            </div>
+          </div>
+
+          <!-- Jeudi 3 -->
+          <div class="relative border-r border-navy-16">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- Trajet 07:30-08:30 -->
+            <div class="absolute inset-x-xs rounded-sm border border-dotted border-navy px-sm py-xs flex flex-col justify-center overflow-hidden" style="top: 2px; height: 44px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink leading-tight">Trajet</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted tabular-nums leading-tight">07:30–08:30</span>
+            </div>
+
+            <!-- École 08:30-12:30 -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy text-on-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 48px; height: 190px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-navy leading-snug">École</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy opacity-80 tabular-nums leading-tight">08:30–12:30</span>
+            </div>
+          </div>
+
+          <!-- Vendredi 4 -->
+          <div class="relative border-r border-navy-16">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- Projet : nettoyage des données 14:00-17:00 -->
+            <div class="absolute inset-x-xs rounded-sm bg-indigo-15 border-l-4 border-indigo text-ink px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 312px; height: 142px;">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink leading-snug">Projet : nettoyage des données</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy tabular-nums leading-tight">Projet · 14:00–17:00</span>
+            </div>
+          </div>
+
+          <!-- Samedi 5 (Today) -->
+          <div class="relative border-r border-navy-16 bg-cream">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- Python chapitre 3 (Autoformation) 10:00-12:00 -->
+            <div class="absolute inset-x-xs rounded-sm bg-amber-25 border-2 border-amber text-navy px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 120px; height: 94px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy leading-snug">Python chapitre 3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy tabular-nums leading-tight">Autoformation · 10:00–12:00</span>
+            </div>
+
+            <!-- Exercices Python 14:00-15:30 -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy-16 text-ink px-sm py-xs flex flex-col justify-between overflow-hidden" style="top: 312px; height: 70px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink leading-snug">Exercices Python</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy tabular-nums leading-tight">Révision · 14:00–15:30</span>
+            </div>
+          </div>
+
+          <!-- Dimanche 6 -->
+          <div class="relative">
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 24px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 120px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 216px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 312px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 408px;"></div>
+            <div class="absolute inset-x-0 border-t border-navy-16" style="top: 504px;"></div>
+
+            <!-- Repos (all day) -->
+            <div class="absolute inset-x-xs rounded-sm bg-navy-8 text-ink px-sm py-sm flex flex-col justify-start overflow-hidden" style="top: 24px; height: 572px;">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Repos</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted mt-xs">Journée libre</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Small text under the calendar -->
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">
+      Plan validé le 1 déc.
+    </p>
+
+  </main>
+{% endblock %}

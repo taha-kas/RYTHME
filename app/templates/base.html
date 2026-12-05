@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}RYTHME{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/static/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Lexend+Deca:wght@400;500;600&amp;family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="/static/css/app.css" rel="stylesheet">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="relative bg-cream text-ink font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  {% block header %}
+    {% include "partials/topbar.html" %}
+  {% endblock %}
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}{% endblock %}
+
+  {% if show_chat_button | default(true) %}
+    {% include "partials/chat_drawer.html" %}
+  {% endif %}
+
+  <script src="/static/js/app.js" defer></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

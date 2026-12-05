@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% set active_nav = 'courses' %}
+
+{% block title %}RYTHME — Python pour la data : Compréhensions de listes{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-xl flex flex-col gap-xl">
+
+    <!-- Top Row: ← Cours, Écouter, A− / A+ -->
+    <div class="pb-md border-b border-navy-16 flex items-center justify-between gap-md">
+      <a href="/cours" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-label text-label-md text-navy hover:text-navy-muted underline underline-offset-4">← Cours</a>
+
+      <div class="flex items-center gap-sm">
+        <button type="button" class="inline-flex items-center gap-xs h-9 px-md rounded border border-navy bg-transparent text-navy font-label text-label-md hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+          <span data-design-text-token="label-md">Écouter</span>
+        </button>
+
+        <div role="group" aria-label="Taille du texte" class="inline-flex items-center rounded border border-navy-16 bg-surface p-xs gap-xs">
+          <button id="font-decrease" type="button" aria-label="Réduire la taille du texte" class="h-7 px-sm rounded-sm font-label text-label-sm text-navy hover:bg-navy-8 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">A−</span>
+          </button>
+          <button id="font-increase" type="button" aria-label="Augmenter la taille du texte" class="h-7 px-sm rounded-sm font-label text-label-sm text-navy hover:bg-navy-8 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">A+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three-Column Layout: Left 240px, Center 1fr, Right 280px -->
+    <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr_280px] gap-xl items-start">
+
+      <!-- Left Column (240 px): Chapter List -->
+      <aside aria-label="Chapitres du cours">
+        <nav aria-label="Sommaire de Python pour la data">
+          <ol class="flex flex-col gap-xs">
+            {% set chapters = [
+              (1, '1. Bases et types'),
+              (2, '2. Listes et dictionnaires'),
+              (3, '3. Compréhensions de listes'),
+              (4, '4. Fonctions pures'),
+              (5, '5. Fichiers et JSON')
+            ] %}
+            {% for ch_num, ch_label in chapters %}
+              <li>
+                {% if ch_num == (chapter_n | default(3)) %}
+                  <a href="/cours/{{ module_id | default(1) }}/chapitre/{{ ch_num }}" aria-current="page" class="block px-md py-sm rounded bg-navy-8 font-label text-label-md text-navy">
+                    <span data-design-text-token="label-md">{{ ch_label }}</span>
+                  </a>
+                {% else %}
+                  <a href="/cours/{{ module_id | default(1) }}/chapitre/{{ ch_num }}" class="block px-md py-sm rounded font-body text-body-sm text-navy-muted hover:text-navy hover:bg-navy-8 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="body-sm">{{ ch_label }}</span>
+                  </a>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </nav>
+      </aside>
+
+      <!-- Center Column: Reading Content -->
+      <article id="reading-article" class="flex flex-col gap-lg min-w-0 max-w-prose">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">Compréhensions de listes</h1>
+
+        <p data-reading-copy data-design-text-token="body-lg" class="font-body text-body-lg text-ink text-pretty">
+          Une compréhension de liste permet de construire une nouvelle liste en une seule expression lisible, à partir d'une séquence existante. Elle remplace avantageusement une boucle <code class="font-mono text-body-sm bg-navy-8 px-xs py-0.5 rounded-sm">for</code> suivie d'appels répétés à <code class="font-mono text-body-sm bg-navy-8 px-xs py-0.5 rounded-sm">append()</code>.
+        </p>
+
+        <p data-reading-copy data-design-text-token="body-lg" class="font-body text-body-lg text-ink text-pretty">
+          En analyse de données, cette syntaxe sert fréquemment à nettoyer des valeurs, convertir des types ou filtrer des enregistrements avant de les regrouper dans un tableau.
+        </p>
+
+        <!-- Code Block (navy background, cream monospace text) -->
+        <pre class="bg-navy text-on-navy rounded p-lg font-mono text-body-sm overflow-x-auto leading-relaxed"><code>notes = [14.5, 9.0, 16.0, 11.5, 8.5]
+
+# Notes &gt;= 10, arrondies à l'entier
+valides = [round(n) for n in notes if n &gt;= 10]
+# Résultat : [14, 16, 12]</code></pre>
+
+        <!-- Subsection: Quand l'éviter ? -->
+        <section class="pt-md border-t border-navy-16 flex flex-col gap-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Quand l'éviter ?</h2>
+
+          <ul class="list-disc pl-lg flex flex-col gap-sm">
+            <li data-reading-copy data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">
+              Lorsque la logique demande plusieurs boucles imbriquées ou plus d'une condition, une boucle classique reste plus claire à relire.
+            </li>
+            <li data-reading-copy data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">
+              Lorsque l'objectif est d'exécuter un effet de bord (écriture de fichier ou affichage) plutôt que de créer une nouvelle liste.
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Right Column (280 px): Exercices & Points à renforcer -->
+      <aside class="flex flex-col gap-lg">
+
+        <!-- Section: Exercices -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Exercices</h2>
+
+          <ul class="divide-y divide-navy-16 border-t border-navy-16">
+            <li class="py-sm flex items-center justify-between gap-sm">
+              <a href="#ex-1" data-design-text-token="body-md" class="font-body text-body-md text-ink hover:underline underline-offset-4">Exercice 1</a>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-success">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                <span>Terminé</span>
+              </span>
+            </li>
+            <li class="py-sm flex items-center justify-between gap-sm">
+              <a href="#ex-2" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4">Exercice 2</a>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy">En cours</span>
+            </li>
+            <li class="py-sm flex items-center justify-between gap-sm">
+              <a href="#ex-3" data-design-text-token="body-md" class="font-body text-body-md text-ink hover:underline underline-offset-4">Exercice 3</a>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs font-label text-label-sm text-navy-muted">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                <span>À faire</span>
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section: Points à renforcer -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Points à renforcer</h2>
+
+          <ul class="divide-y divide-navy-16 border-t border-navy-16">
+            <li class="py-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink">Conditions imbriquées dans une compréhension</span>
+            </li>
+            <li class="py-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink">Lisibilité au-delà de deux clauses</span>
+            </li>
+          </ul>
+        </section>
+
+      </aside>
+
+    </div>
+
+  </main>
+{% endblock %}

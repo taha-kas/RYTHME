@@ -1,0 +1,23 @@
+<article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-course-category="{{ card.category }}" class="bg-surface border border-navy-16 rounded p-lg flex flex-col justify-between gap-lg h-full">
+  <div class="flex flex-col gap-sm">
+    <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">{{ card.origin_label }}</span>
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">{{ card.title }}</h2>
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">{{ card.meta }}</p>
+  </div>
+
+  <div class="flex flex-col gap-md">
+    <div class="flex flex-col gap-xs">
+      <div class="flex items-center justify-end">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted tabular-nums">{{ card.progress }} %</span>
+      </div>
+      {% set progress_value = card.progress %}
+      {% set progress_label = 'Progression ' ~ card.title %}
+      {% set progress_bar_color = 'bg-amber' if card.category == 'autoformation' else 'bg-navy' %}
+      {% include "partials/progress_bar.html" %}
+    </div>
+
+    <footer class="pt-sm border-t border-navy-16">
+      <a href="{{ card.href }}" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Ouvrir</a>
+    </footer>
+  </div>
+</article>

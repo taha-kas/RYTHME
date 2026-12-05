@@ -1,0 +1,82 @@
+/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14203F',
+        'on-primary': '#FAF7F2',
+        'navy': '#14203F',
+        'on-navy': '#FAF7F2',
+        'cream': '#FAF7F2',
+        'background': '#FAF7F2',
+        'on-background': '#181818',
+        'surface': '#FFFFFF',
+        'on-surface': '#181818',
+        'ink': '#181818',
+        'amber': '#F4A300',
+        'amber-25': '#FCE8BF',
+        'success': '#17724A',
+        'error': '#C62F2F',
+        'indigo': '#4B4FB8',
+        'indigo-15': '#E4E5F4',
+        'navy-8': '#ECEFF5',
+        'navy-16': '#D9DDE6',
+        'navy-32': '#B3B9C9',
+        'navy-56': '#7A8296',
+        'navy-muted': '#525D80',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'wordmark': ['"Archivo Black"', 'sans-serif'],
+        'nav': ['"Lexend Deca"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'body': ['"Lexend Deca"', 'sans-serif'],
+        'label': ['"Lexend Deca"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark': ['24px', { lineHeight: '28px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'nav-link': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'nav-link-active': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;

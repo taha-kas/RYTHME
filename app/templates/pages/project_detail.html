@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% set active_nav = 'projects' %}
+
+{% block title %}RYTHME — Analyse de données avec NumPy, Pandas et Matplotlib{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl flex flex-col gap-xl">
+
+    <!-- Page Title & Subtitle -->
+    <header class="flex flex-col gap-xs pb-md border-b border-navy-16">
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">Analyse de données avec NumPy, Pandas et Matplotlib</h1>
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted tabular-nums">
+        <span class="inline-flex items-center gap-xs text-error font-medium">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+          <span>À rendre le 12 déc.</span>
+        </span> · Jalon 2 sur 4
+      </p>
+    </header>
+
+    <!-- Three-Column Workspace: Left 220px, Center 1fr, Right 300px -->
+    <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr_300px] gap-lg items-start">
+
+      <!-- Left Column (220 px): File Tree -->
+      <aside aria-label="Fichiers du projet" class="bg-surface border border-navy-16 rounded p-md flex flex-col gap-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted px-sm">Fichiers</h2>
+
+        <ul class="flex flex-col gap-xs">
+          <li>
+            <button type="button" aria-current="true" class="w-full text-left px-sm py-sm rounded-sm bg-navy-8 text-navy font-label text-label-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+              <span data-design-text-token="label-sm">main.py</span>
+            </button>
+          </li>
+
+          <li class="pt-xs">
+            <div class="px-sm py-xs flex items-center gap-sm text-navy-muted">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">data</span>
+            </div>
+            <ul class="pl-lg flex flex-col gap-xs">
+              <li>
+                <button type="button" class="w-full text-left px-sm py-xs rounded-sm text-ink hover:bg-navy-8 font-body text-body-sm flex items-center gap-sm transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-navy-muted" aria-hidden="true">table_chart</span>
+                  <span data-design-text-token="body-sm">ventes.csv</span>
+                </button>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <button type="button" class="w-full text-left px-sm py-sm rounded-sm text-ink hover:bg-navy-8 font-body text-body-sm flex items-center gap-sm transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px] text-navy-muted" aria-hidden="true">description</span>
+              <span data-design-text-token="body-sm">rapport.md</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Center Column: Editor + Output Chart -->
+      <section class="flex flex-col gap-md min-w-0">
+
+        <!-- Editor Toolbar -->
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">main.py</span>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Exécuter</span>
+          </button>
+        </div>
+
+        <!-- Code Editor (navy background, cream monospace text, line numbers) -->
+        <div class="bg-navy text-on-navy rounded p-lg font-mono text-body-sm overflow-x-auto">
+          <div class="grid grid-cols-[24px_1fr] gap-md leading-relaxed">
+            <div class="flex flex-col text-right text-on-navy opacity-50 select-none tabular-nums" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+            </div>
+            <pre class="m-0"><code>import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/ventes.csv")
+df = df.dropna(subset=["montant", "mois"])
+moyennes = df.groupby("mois")["montant"].mean()
+
+plt.plot(moyennes.index, moyennes.values)
+plt.savefig("sortie.png")</code></pre>
+          </div>
+        </div>
+
+        <!-- Output Area: Simple Line Chart Drawn in Navy -->
+        <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Sortie · Moyennes mensuelles</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted tabular-nums">6 mois</span>
+          </div>
+
+          <svg viewBox="0 0 520 180" class="w-full h-44" role="img" aria-label="Graphique linéaire des moyennes mensuelles de janvier à juin">
+            <!-- Horizontal grid lines (navy 16%) -->
+            <line x1="40" y1="20" x2="500" y2="20" stroke="#D9DDE6" stroke-width="1"></line>
+            <line x1="40" y1="60" x2="500" y2="60" stroke="#D9DDE6" stroke-width="1"></line>
+            <line x1="40" y1="100" x2="500" y2="100" stroke="#D9DDE6" stroke-width="1"></line>
+            <line x1="40" y1="140" x2="500" y2="140" stroke="#D9DDE6" stroke-width="1"></line>
+
+            <!-- Y axis labels -->
+            <text x="32" y="24" text-anchor="end" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">400</text>
+            <text x="32" y="64" text-anchor="end" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">300</text>
+            <text x="32" y="104" text-anchor="end" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">200</text>
+            <text x="32" y="144" text-anchor="end" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">100</text>
+
+            <!-- X axis labels -->
+            <text x="60" y="164" text-anchor="middle" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">Jan</text>
+            <text x="144" y="164" text-anchor="middle" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">Fév</text>
+            <text x="228" y="164" text-anchor="middle" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">Mar</text>
+            <text x="312" y="164" text-anchor="middle" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">Avr</text>
+            <text x="396" y="164" text-anchor="middle" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">Mai</text>
+            <text x="480" y="164" text-anchor="middle" fill="#525D80" font-family="Lexend Deca, sans-serif" font-size="11">Juin</text>
+
+            <!-- Line in Navy -->
+            <polyline fill="none" stroke="#14203F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="60,114 144,96 228,104 312,68 396,52 480,34"></polyline>
+
+            <!-- Data points -->
+            <circle cx="60" cy="114" r="3.5" fill="#14203F"></circle>
+            <circle cx="144" cy="96" r="3.5" fill="#14203F"></circle>
+            <circle cx="228" cy="104" r="3.5" fill="#14203F"></circle>
+            <circle cx="312" cy="68" r="3.5" fill="#14203F"></circle>
+            <circle cx="396" cy="52" r="3.5" fill="#14203F"></circle>
+            <circle cx="480" cy="34" r="3.5" fill="#14203F"></circle>
+          </svg>
+        </div>
+
+      </section>
+
+      <!-- Right Column (300 px): Jalons Checklist + Hint Input -->
+      <aside class="flex flex-col gap-lg">
+
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Jalons</h2>
+
+          <ol class="divide-y divide-navy-16 border-t border-navy-16">
+            <li class="py-sm flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted line-through">1. Charger le CSV</span>
+            </li>
+            <li class="py-sm flex items-center gap-sm">
+              <span class="w-4 h-4 rounded-full border-2 border-amber shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-navy">2. Nettoyer les données</span>
+            </li>
+            <li class="py-sm flex items-center gap-sm">
+              <span class="w-4 h-4 rounded-full border-2 border-navy-32 shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink">3. Calculer les moyennes mensuelles</span>
+            </li>
+            <li class="py-sm flex items-center gap-sm">
+              <span class="w-4 h-4 rounded-full border-2 border-navy-32 shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink">4. Produire trois graphiques</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Hint Text Field -->
+        <form class="bg-surface border border-navy-16 rounded p-md flex flex-col gap-sm" onsubmit="return false;">
+          <label for="hint-input" data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted">Aide sur ce jalon</label>
+          <div class="flex items-center gap-xs">
+            <input id="hint-input" type="text" placeholder="Demande un indice, pas la solution" class="flex-1 min-w-0 h-10 px-sm rounded border border-navy-16 bg-cream text-ink font-body text-label-sm placeholder:text-navy-muted focus:border-navy focus:ring-1 focus:ring-navy">
+            <button type="submit" aria-label="Envoyer" class="inline-flex items-center justify-center w-8 h-10 rounded bg-navy text-on-navy hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy shrink-0 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </form>
+
+      </aside>
+
+    </div>
+
+  </main>
+{% endblock %}

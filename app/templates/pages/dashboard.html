@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% set active_nav = 'dashboard' %}
+
+{% block title %}RYTHME — Tableau de bord{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl flex flex-col gap-2xl">
+
+    <!-- Page Title & Date -->
+    <header class="flex flex-col gap-xs">
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Bonjour Zaynab</h1>
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Samedi 5 décembre</p>
+    </header>
+
+    <!-- Single Plain Row of Three Figures (no cards, no icons) -->
+    <section aria-label="Repères de la semaine" class="border-y border-navy-16 py-lg">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-navy-16">
+        <div class="pb-md md:pb-0 md:pr-lg flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Progression</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-ink tabular-nums">68 %</span>
+        </div>
+
+        <div class="py-md md:py-0 md:px-lg flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Prochaine échéance</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink">
+            <span class="inline-flex items-center gap-xs text-error font-medium">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              <span>mardi 9 déc.</span>
+            </span>, contrôle de Statistiques
+          </p>
+        </div>
+
+        <div class="pt-md md:pt-0 md:pl-lg flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Sommeil protégé</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink tabular-nums inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+            <span>7 h 30 par nuit</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Aujourd'hui -->
+    <section class="flex flex-col gap-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Aujourd'hui</h2>
+
+      <ol class="border-t border-navy-16 divide-y divide-navy-16">
+        <li class="py-md grid grid-cols-[120px_1fr] gap-lg items-baseline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">10:00–12:00</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Python pour la data, chapitre 3 (autoformation)</span>
+        </li>
+        <li class="py-md grid grid-cols-[120px_1fr] gap-lg items-baseline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">14:00–15:30</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Exercices Python</span>
+        </li>
+        <li class="py-md grid grid-cols-[120px_1fr] gap-lg items-baseline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">17:00</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Quiz Python, 20 min</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section: À valider -->
+    <section class="pt-xl border-t border-navy-16 flex flex-col gap-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">À valider</h2>
+
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Ton plan de la semaine prochaine est prêt</p>
+        <a href="/plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface shrink-0 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Voir et valider</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section: Continuer -->
+    <section class="pt-xl border-t border-navy-16 flex flex-col gap-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Continuer</h2>
+
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+        <div class="flex-1 flex flex-col gap-sm min-w-0">
+          <div class="flex items-center justify-between gap-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Python pour la data, chapitre 3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted tabular-nums">45 %</span>
+          </div>
+          {% set progress_value = 45 %}
+          {% set progress_label = 'Progression du chapitre 3' %}
+          {% set progress_bar_color = 'bg-amber' %}
+          {% include "partials/progress_bar.html" %}
+        </div>
+
+        <a href="/cours/1/chapitre/3" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted shrink-0">Reprendre</a>
+      </div>
+    </section>
+
+  </main>
+{% endblock %}

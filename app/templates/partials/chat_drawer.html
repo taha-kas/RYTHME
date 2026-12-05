@@ -1,0 +1,75 @@
+<!-- Floating Amber Pill Button (every screen after sign-up) -->
+<button type="button" data-chat-open class="fixed bottom-lg right-lg z-30 inline-flex items-center gap-sm h-10 px-md rounded-full bg-amber text-navy font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-opacity duration-state-change ease-state-change">
+  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+  <span data-design-text-token="label-md">Un imprévu ?</span>
+</button>
+
+<!-- Subtle Dimming Scrim (no blur / glassmorphism) -->
+<div id="incident-scrim" class="{% if not drawer_open %}hidden {% endif %}fixed inset-0 z-30 bg-ink/10 pointer-events-none" aria-hidden="true"></div>
+
+<!-- 380 px Right-Hand Drawer -->
+<aside id="incident-drawer" aria-label="Un imprévu ?" class="{% if not drawer_open %}hidden {% else %}flex {% endif %}fixed inset-y-0 right-0 z-40 w-[380px] max-w-full bg-cream border-l border-navy-16 flex-col">
+  <!-- Drawer Header -->
+  <header class="h-14 px-lg border-b border-navy-16 bg-surface flex items-center justify-between gap-md shrink-0">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Un imprévu ?</h2>
+    <button type="button" data-chat-close aria-label="Fermer" class="inline-flex items-center justify-center w-8 h-8 rounded text-navy-muted hover:text-navy hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy transition-colors duration-state-change ease-state-change">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+    </button>
+  </header>
+
+  <!-- Conversation -->
+  <div class="flex-1 overflow-y-auto px-lg py-lg flex flex-col gap-md">
+
+    <!-- User Message (navy 8% tint bubble) -->
+    <div class="ml-lg bg-navy-8 rounded p-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-ink">
+        Je me suis réveillée malade, je ne peux pas travailler aujourd'hui.
+      </p>
+    </div>
+
+    <!-- Assistant Message (white, 1 px border) -->
+    <div class="mr-md bg-surface border border-navy-16 rounded p-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-ink">
+        Désolé d'apprendre ça. Voici trois options pour aujourd'hui. Tu choisis.
+      </p>
+    </div>
+
+    <!-- Three Stacked Outlined Option Cards -->
+    <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Options d'ajustement">
+      <button type="button" data-option-card class="text-left bg-surface border border-navy-16 rounded p-md flex flex-col gap-xs hover:border-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">A · Journée allégée</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Réviser le chapitre d'hier, rien de nouveau. Le reste de la semaine ne change pas.</span>
+      </button>
+
+      <button type="button" data-option-card class="text-left bg-surface border border-navy-16 rounded p-md flex flex-col gap-xs hover:border-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">B · Reporter à lundi</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Python chapitre 3 passe à lundi, qui devient plus chargé (+2 h).</span>
+      </button>
+
+      <button type="button" data-option-card class="text-left bg-surface border border-navy-16 rounded p-md flex flex-col gap-xs hover:border-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">C · Repos complet</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Rattrapage réparti sur mardi et mercredi (+1 h par jour).</span>
+      </button>
+    </div>
+
+    <!-- Two Text Links Below -->
+    <div class="pt-xs flex items-center gap-lg">
+      <button type="button" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Autre chose</button>
+      <button type="button" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Garder mon plan</button>
+    </div>
+
+  </div>
+
+  <!-- Drawer Footer: Text Field + Privacy Note -->
+  <footer class="p-lg border-t border-navy-16 bg-surface flex flex-col gap-sm shrink-0">
+    <form class="flex items-center gap-sm" onsubmit="return false;">
+      <input type="text" aria-label="Écris ton message" placeholder="Écris ton message" class="flex-1 h-10 px-md rounded border border-navy-16 bg-cream text-ink font-body text-body-md placeholder:text-navy-muted focus:border-navy focus:ring-1 focus:ring-navy">
+      <button type="submit" aria-label="Envoyer" class="inline-flex items-center justify-center w-10 h-10 rounded bg-navy text-on-navy hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy shrink-0 transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+      </button>
+    </form>
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">
+      Les détails de santé ne sont pas enregistrés.
+    </p>
+  </footer>
+</aside>

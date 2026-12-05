@@ -1,0 +1,37 @@
+{% set steps = [
+  (1, 'Identité'),
+  (2, 'Formation'),
+  (3, 'Documents'),
+  (4, 'Disponibilités'),
+  (5, 'Confirmation')
+] %}
+<aside class="pt-xs">
+  <nav aria-label="Étapes d'inscription" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard">
+    <ol class="flex flex-col gap-lg">
+      {% for num, label in steps %}
+        {% if num < current_step %}
+          <li class="flex items-center gap-md">
+            <span class="w-7 h-7 rounded-full border border-success bg-surface text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success">{{ label }}</span>
+          </li>
+        {% elif num == current_step %}
+          <li class="flex items-center gap-md" aria-current="step">
+            <span class="w-7 h-7 rounded-full bg-navy text-on-navy flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">{{ num }}</span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">{{ label }}</span>
+          </li>
+        {% else %}
+          <li class="flex items-center gap-md">
+            <span class="w-7 h-7 rounded-full border border-navy-32 text-navy-muted flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">{{ num }}</span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">{{ label }}</span>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+</aside>

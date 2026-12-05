@@ -1,0 +1,58 @@
+{% if topbar_mode == 'slim' %}
+  <!-- Slim Top Bar (76 px high) -->
+  <header class="w-full bg-cream border-b border-navy-16">
+    <div class="max-w-[1120px] mx-auto px-lg h-[76px] flex items-center justify-between">
+      <a href="/tableau-de-bord" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded-sm">
+        <span class="w-16 h-10 overflow-hidden flex items-center justify-center shrink-0">
+          <img src="/static/img/logo-navy.png" alt="Logo RYTHME" class="h-7 w-auto object-contain">
+        </span>
+        <span data-design-text-token="wordmark" class="font-wordmark text-wordmark text-navy uppercase tracking-wide">RYTHME</span>
+      </a>
+
+      <a href="/tableau-de-bord" data-design-text-token="nav-link" class="font-nav text-nav-link text-navy hover:text-navy-muted underline underline-offset-4 transition-colors duration-state-change ease-state-change">Quitter</a>
+    </div>
+  </header>
+{% else %}
+  <!-- Top Navigation Bar (76 px high, navy) -->
+  <header class="w-full bg-navy text-on-navy">
+    <div class="max-w-[1120px] mx-auto px-lg h-[76px] flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-xl min-w-0">
+        <a href="/tableau-de-bord" class="inline-flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy rounded-sm">
+          <span class="w-16 h-10 overflow-hidden flex items-center justify-center shrink-0">
+            <img src="/static/img/logo-cream.png" alt="Logo RYTHME" class="h-7 w-auto object-contain">
+          </span>
+          <span data-design-text-token="wordmark" class="font-wordmark text-wordmark text-on-navy uppercase tracking-wide">RYTHME</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-xl h-[76px]">
+          {% set nav_items = [
+            ('dashboard', '/tableau-de-bord', 'Tableau de bord'),
+            ('plan', '/plan', 'Plan'),
+            ('courses', '/cours', 'Cours'),
+            ('quiz', '/quiz', 'Quiz'),
+            ('internships', '/stages', 'Stages'),
+            ('projects', '/projets', 'Projets')
+          ] %}
+          {% for key, href, label in nav_items %}
+            {% if active_nav == key %}
+              <a href="{{ href }}" aria-current="page" data-design-text-token="nav-link-active" class="h-[76px] inline-flex items-center font-nav text-nav-link-active text-on-navy border-b-[3px] border-amber">{{ label }}</a>
+            {% else %}
+              <a href="{{ href }}" data-design-text-token="nav-link" class="h-[76px] inline-flex items-center font-nav text-nav-link text-on-navy opacity-70 hover:opacity-100 transition-opacity duration-state-change ease-state-change">{{ label }}</a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-md shrink-0">
+        <button type="button" class="inline-flex items-center gap-xs font-nav text-nav-link text-on-navy opacity-80 hover:opacity-100 transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-navy rounded-sm px-xs py-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">accessibility_new</span>
+          <span data-design-text-token="nav-link">Accessibilité</span>
+        </button>
+
+        <div aria-label="Profil de {{ student_name | default('Sara') }}" class="w-10 h-10 rounded-full bg-on-navy text-navy flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">{{ student_initials | default('SA') }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+{% endif %}
