@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}RYTHME — Connexion{% endblock %}
+{% block content %}
+<main class="flex-1 w-full max-w-[480px] mx-auto px-lg py-3xl flex flex-col gap-xl">
+  <header class="flex flex-col gap-xs">
+    <h1 class="font-headline text-headline-lg text-ink">Connexion</h1>
+    <p class="font-body text-body-md text-navy-muted">Retrouve ton parcours d’apprentissage.</p>
+  </header>
+  <form method="post" action="/connexion" class="bg-surface border border-navy-16 rounded p-xl flex flex-col gap-md">
+    <label class="font-label text-label-md text-ink" for="email">Adresse e-mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" required class="rounded border border-navy-16 px-md py-sm">
+    <label class="font-label text-label-md text-ink" for="password">Mot de passe</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required class="rounded border border-navy-16 px-md py-sm">
+    {% if error %}<p role="alert" class="font-body text-body-sm text-error">{{ error }}</p>{% endif %}
+    <button class="h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg" type="submit">Se connecter</button>
+  </form>
+  <a href="/connexion/demo" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy text-navy font-label text-label-lg">Entrer en mode démo</a>
+</main>
+{% endblock %}

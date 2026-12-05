@@ -35,14 +35,14 @@
       <aside aria-label="Chapitres du cours">
         <nav aria-label="Sommaire de Python pour la data">
           <ol class="flex flex-col gap-xs">
-            {% set chapters = [
+            {% if chapter_rows is defined %}{% set chapter_items = chapter_rows %}{% else %}{% set chapter_items = [
               (1, '1. Bases et types'),
               (2, '2. Listes et dictionnaires'),
               (3, '3. Compréhensions de listes'),
               (4, '4. Fonctions pures'),
               (5, '5. Fichiers et JSON')
-            ] %}
-            {% for ch_num, ch_label in chapters %}
+            ] %}{% endif %}
+            {% for ch_num, ch_label in chapter_items %}
               <li>
                 {% if ch_num == (chapter_n | default(3)) %}
                   <a href="/cours/{{ module_id | default(1) }}/chapitre/{{ ch_num }}" aria-current="page" class="block px-md py-sm rounded bg-navy-8 font-label text-label-md text-navy">
@@ -61,14 +61,14 @@
 
       <!-- Center Column: Reading Content -->
       <article id="reading-article" class="flex flex-col gap-lg min-w-0 max-w-prose">
-        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">Compréhensions de listes</h1>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink text-balance">{{ chapter.title if chapter else 'Chapitre introuvable' }}</h1>
 
         <p data-reading-copy data-design-text-token="body-lg" class="font-body text-body-lg text-ink text-pretty">
-          Une compréhension de liste permet de construire une nouvelle liste en une seule expression lisible, à partir d'une séquence existante. Elle remplace avantageusement une boucle <code class="font-mono text-body-sm bg-navy-8 px-xs py-0.5 rounded-sm">for</code> suivie d'appels répétés à <code class="font-mono text-body-sm bg-navy-8 px-xs py-0.5 rounded-sm">append()</code>.
+          {{ chapter.markdown if chapter else 'Ce chapitre n’est pas disponible.' }}
         </p>
 
         <p data-reading-copy data-design-text-token="body-lg" class="font-body text-body-lg text-ink text-pretty">
-          En analyse de données, cette syntaxe sert fréquemment à nettoyer des valeurs, convertir des types ou filtrer des enregistrements avant de les regrouper dans un tableau.
+          {{ module.name if module else 'Parcours pédagogique' }} · chapitre {{ chapter.n if chapter else chapter_n }}
         </p>
 
         <!-- Code Block (navy background, cream monospace text) -->

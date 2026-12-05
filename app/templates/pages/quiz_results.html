@@ -10,7 +10,7 @@
     <!-- Page Title & Subtitle -->
     <header class="flex flex-col gap-xs">
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Quiz : résultats</h1>
-      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Python, compréhensions de listes</p>
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">{{ module.name if module else 'Python' }} · {{ quiz.title if quiz else 'Résultats du quiz' }}</p>
     </header>
 
     <!-- One Centered White Card -->
@@ -18,14 +18,14 @@
       <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-navy-16 rounded p-xl flex flex-col gap-xl">
         <!-- Circular Progress Ring in Green (75%) -->
         <div class="flex flex-col items-center gap-sm pt-sm">
-          <div class="relative w-32 h-32 flex items-center justify-center" role="img" aria-label="Score 75 pour cent, 6 sur 8">
+          <div class="relative w-32 h-32 flex items-center justify-center" role="img" aria-label="Score {{ attempt.score if attempt else 0 }} pour cent">
             <svg class="w-32 h-32" viewBox="0 0 120 120" aria-hidden="true">
               <circle cx="60" cy="60" r="52" fill="none" stroke="#ECEFF5" stroke-width="8"></circle>
-              <circle cx="60" cy="60" r="52" fill="none" stroke="#17724A" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="81.68" transform="rotate(-90 60 60)"></circle>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#17724A" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="{{ 326.73 * (100 - (attempt.score if attempt else 0)) / 100 }}" transform="rotate(-90 60 60)"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">75 %</span>
-              <span data-design-text-token="body-md" class="font-body text-body-md text-navy-muted tabular-nums">6 / 8</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">{{ attempt.score if attempt else 0 }} %</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-navy-muted tabular-nums">{{ (attempt.answers | select | list | length) if attempt else 0 }} / {{ attempt.answers | length if attempt else 0 }}</span>
             </div>
           </div>
         </div>
@@ -37,12 +37,12 @@
           <ul class="divide-y divide-navy-16 border-t border-navy-16">
             <li class="py-md">
               <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">
-                <span class="font-medium">Clause if / else dans une compréhension :</span> <span class="text-error font-medium">2 erreurs</span> sur l'ordre de la condition ternaire
+                <span class="font-medium">{{ attempt.weak_topics[0] if attempt and attempt.weak_topics else 'Aucun sujet à revoir' }} :</span> <span class="text-error font-medium">{{ attempt.weak_topics | length if attempt else 0 }} sujets</span> à renforcer
               </p>
             </li>
             <li class="py-md">
               <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">
-                <span class="font-medium">Générateurs ou listes en compréhension :</span> à revoir avant de manipuler de gros fichiers
+                <span class="font-medium">{{ attempt.weak_topics[1] if attempt and attempt.weak_topics | length > 1 else 'Aucun autre sujet signalé' }}</span>
               </p>
             </li>
           </ul>

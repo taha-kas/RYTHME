@@ -1,12 +1,36 @@
 """Shared FastAPI dependencies and template rendering helpers."""
 
+import hashlib
+import hmac
+
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from sqlmodel import Session, select
 
-from app.config import TEMPLATES_DIR
+from app.config import SECRET_KEY, TEMPLATES_DIR
+from app.db import engine
+from app.models import Student
 
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+
+def sign_student_id(student_id: int) -> str:
+    value = str(student_id)
+    signature = hmac.new(SECRET_KEY.encode(), value.encode(), hashlib.sha256).hexdigest()
+    return f"{value}.{signature}"
+
+
+def get_current_student(request: Request, session: Session) -> Student | None:
+    token = request.cookies.get("rythme_student", "")
+    try:
+        student_id, signature = token.split(".", 1)
+        expected = hmac.new(SECRET_KEY.encode(), student_id.encode(), hashlib.sha256).hexdigest()
+        if hmac.compare_digest(signature, expected):
+            return session.get(Student, int(student_id))
+    except (ValueError, TypeError):
+        pass
+    return session.exec(select(Student).order_by(Student.id)).first()
 
 
 def compute_initials(name: str) -> str:

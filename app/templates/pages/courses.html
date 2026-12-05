@@ -31,14 +31,14 @@
 
     <!-- Grid of 6 Module Cards, 3 per row -->
     <section aria-label="Liste des modules" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
-      {% set module_cards = [
+      {% if module_cards is not defined %}{% set module_cards = [
         {'category': 'autoformation', 'origin_label': 'Autoformation', 'title': 'Python pour la data', 'meta': '6 chapitres · 8 exercices', 'progress': 45, 'href': '/cours/1/chapitre/3'},
         {'category': 'ecole', 'origin_label': 'École', 'title': 'Probabilités et statistiques', 'meta': '6 chapitres · 8 exercices', 'progress': 75, 'href': '/cours/2/chapitre/3'},
         {'category': 'ecole', 'origin_label': 'École', 'title': 'Bases de données avancées', 'meta': '6 chapitres · 8 exercices', 'progress': 60, 'href': '/cours/3/chapitre/3'},
         {'category': 'ecole', 'origin_label': 'École', 'title': 'Algorithmique', 'meta': '6 chapitres · 8 exercices', 'progress': 50, 'href': '/cours/4/chapitre/3'},
         {'category': 'ecole', 'origin_label': 'École', 'title': 'Réseaux', 'meta': '6 chapitres · 8 exercices', 'progress': 30, 'href': '/cours/5/chapitre/3'},
         {'category': 'ecole', 'origin_label': 'École', 'title': "Systèmes d'exploitation", 'meta': '6 chapitres · 8 exercices', 'progress': 55, 'href': '/cours/6/chapitre/3'}
-      ] %}
+      ] %}{% endif %}
       {% for card in module_cards %}
         {% include "partials/module_card.html" %}
       {% endfor %}

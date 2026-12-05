@@ -1,227 +1,38 @@
 {% extends "base.html" %}
 {% set active_nav = 'internships' %}
-
 {% block title %}RYTHME — Stages{% endblock %}
-
 {% block content %}
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl pb-3xl flex flex-col gap-xl">
-
-    <!-- Page Title & Criteria Summary -->
-    <header class="flex flex-col gap-md">
-      <div class="flex flex-col gap-xs">
-        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Stages</h1>
-        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Offres correspondant à ton profil : Big Data, 2e année</p>
-      </div>
-
-      <!-- Summary Row of Criteria -->
-      <div class="border-y border-navy-16 py-sm flex flex-wrap items-center justify-between gap-md">
-        <div class="flex flex-wrap items-center gap-x-lg gap-y-xs">
-          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Durée : 2 mois</span>
-          <span class="hidden sm:inline-block w-px h-4 bg-navy-16" aria-hidden="true"></span>
-          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Type : stage d'été</span>
-          <span class="hidden sm:inline-block w-px h-4 bg-navy-16" aria-hidden="true"></span>
-          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Ville : Casablanca</span>
-          <span class="hidden sm:inline-block w-px h-4 bg-navy-16" aria-hidden="true"></span>
-          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Rémunération : indifférent</span>
+<main class="flex-1 w-full max-w-[1120px] mx-auto px-lg py-2xl pb-3xl flex flex-col gap-xl">
+  <header class="flex flex-col gap-md">
+    <div class="flex flex-col gap-xs"><h1 class="font-headline text-headline-lg text-ink">Stages</h1><p class="font-body text-body-md text-navy-muted">Offres correspondant à ton profil : Big Data, 2e année</p></div>
+    <div class="border-y border-navy-16 py-sm flex flex-wrap gap-lg"><span class="font-body text-body-md text-ink">Durée : 2 mois</span><span class="font-body text-body-md text-ink">Type : stage d'été</span><span class="font-body text-body-md text-ink">Ville : Casablanca</span><span class="font-body text-body-md text-ink">Rémunération : indifférent</span></div>
+  </header>
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-2xl items-start">
+    <section aria-label="Offres de stage" class="border-y border-navy-16 divide-y divide-navy-16">
+      {% for offer in offers %}
+      <article class="py-lg flex flex-col sm:flex-row sm:items-start justify-between gap-lg">
+        <div class="flex-1 min-w-0 flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-ink">{{ offer.title }}</h2>
+          <p class="font-body text-body-md text-ink">{{ offer.company }} · {{ offer.city }}</p>
+          <p class="font-body text-body-sm text-navy-muted">{{ offer.duration }} · {{ offer.type }}</p>
+          <div class="pt-xs flex flex-col gap-xs max-w-[340px]"><span class="font-label text-label-sm text-ink">Compatibilité {{ offer.compatibility }} %</span><div class="w-full h-1.5 bg-navy-16 rounded-full overflow-hidden"><div class="h-full bg-amber rounded-full" style="width: {{ offer.compatibility }}%;"></div></div></div>
+          <p class="font-body text-body-sm text-navy-muted pt-xs">Source : {{ offer.source }}</p>
         </div>
-        <a href="#modifier-criteres" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted shrink-0">Modifier mes critères</a>
-      </div>
-    </header>
-
-    <!-- Two Columns: Main (~752 px) + Right (320 px) -->
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-2xl items-start">
-
-      <!-- Main Column: Plain List of 5 Offers Separated by Rules -->
-      <section aria-label="Offres de stage" class="border-y border-navy-16 divide-y divide-navy-16">
-
-        <!-- Offer 1 -->
-        <article class="py-lg flex flex-col sm:flex-row sm:items-start justify-between gap-lg">
-          <div class="flex-1 min-w-0 flex flex-col gap-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Stagiaire Data Analyst</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Atlas Data · Casablanca</p>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">2 mois · Stage d'été</p>
-
-            <div class="pt-xs flex flex-col gap-xs max-w-[340px]">
-              <div class="flex items-center justify-between gap-md">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Compatibilité <span class="tabular-nums">82 %</span></span>
-              </div>
-              <div class="w-full h-1.5 bg-navy-16 rounded-full overflow-hidden">
-                <div class="h-full bg-amber rounded-full" style="width: 82%;"></div>
-              </div>
-            </div>
-
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted pt-xs">Source : Rekrute · publié il y a 2 jours</p>
-          </div>
-
-          <div class="flex items-center gap-md shrink-0 sm:pt-xs">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg">Voir l'offre</span>
-            </button>
-            <button type="button" data-save-offer data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Enregistrer</button>
-          </div>
-        </article>
-
-        <!-- Offer 2 -->
-        <article class="py-lg flex flex-col sm:flex-row sm:items-start justify-between gap-lg">
-          <div class="flex-1 min-w-0 flex flex-col gap-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Stagiaire Data Engineer</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Banque Horizon · Casablanca</p>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">2 mois · Stage d'été</p>
-
-            <div class="pt-xs flex flex-col gap-xs max-w-[340px]">
-              <div class="flex items-center justify-between gap-md">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Compatibilité <span class="tabular-nums">78 %</span></span>
-              </div>
-              <div class="w-full h-1.5 bg-navy-16 rounded-full overflow-hidden">
-                <div class="h-full bg-amber rounded-full" style="width: 78%;"></div>
-              </div>
-            </div>
-
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted pt-xs">Source : LinkedIn · publié il y a 3 jours</p>
-          </div>
-
-          <div class="flex items-center gap-md shrink-0 sm:pt-xs">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg">Voir l'offre</span>
-            </button>
-            <button type="button" data-save-offer data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Enregistrer</button>
-          </div>
-        </article>
-
-        <!-- Offer 3 -->
-        <article class="py-lg flex flex-col sm:flex-row sm:items-start justify-between gap-lg">
-          <div class="flex-1 min-w-0 flex flex-col gap-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Stage BI et reporting</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Cap Télécom · Rabat</p>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">2 mois · Stage d'été</p>
-
-            <div class="pt-xs flex flex-col gap-xs max-w-[340px]">
-              <div class="flex items-center justify-between gap-md">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Compatibilité <span class="tabular-nums">74 %</span></span>
-              </div>
-              <div class="w-full h-1.5 bg-navy-16 rounded-full overflow-hidden">
-                <div class="h-full bg-amber rounded-full" style="width: 74%;"></div>
-              </div>
-            </div>
-
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted pt-xs">Source : Stagiaire.ma · publié il y a 5 jours</p>
-          </div>
-
-          <div class="flex items-center gap-md shrink-0 sm:pt-xs">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg">Voir l'offre</span>
-            </button>
-            <button type="button" data-save-offer data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Enregistrer</button>
-          </div>
-        </article>
-
-        <!-- Offer 4 -->
-        <article class="py-lg flex flex-col sm:flex-row sm:items-start justify-between gap-lg">
-          <div class="flex-1 min-w-0 flex flex-col gap-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Stage Data Science</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Sahel Énergie · Casablanca</p>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">2 mois · Stage d'été</p>
-
-            <div class="pt-xs flex flex-col gap-xs max-w-[340px]">
-              <div class="flex items-center justify-between gap-md">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Compatibilité <span class="tabular-nums">71 %</span></span>
-              </div>
-              <div class="w-full h-1.5 bg-navy-16 rounded-full overflow-hidden">
-                <div class="h-full bg-amber rounded-full" style="width: 71%;"></div>
-              </div>
-            </div>
-
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted pt-xs">Source : LinkedIn · publié il y a 6 jours</p>
-          </div>
-
-          <div class="flex items-center gap-md shrink-0 sm:pt-xs">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg">Voir l'offre</span>
-            </button>
-            <button type="button" data-save-offer data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Enregistrer</button>
-          </div>
-        </article>
-
-        <!-- Offer 5 -->
-        <article class="py-lg flex flex-col sm:flex-row sm:items-start justify-between gap-lg">
-          <div class="flex-1 min-w-0 flex flex-col gap-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Stage Analyse de données</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Médina Retail · Casablanca</p>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">2 mois · Stage d'été</p>
-
-            <div class="pt-xs flex flex-col gap-xs max-w-[340px]">
-              <div class="flex items-center justify-between gap-md">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink">Compatibilité <span class="tabular-nums">68 %</span></span>
-              </div>
-              <div class="w-full h-1.5 bg-navy-16 rounded-full overflow-hidden">
-                <div class="h-full bg-amber rounded-full" style="width: 68%;"></div>
-              </div>
-            </div>
-
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted pt-xs">Source : Rekrute · publié il y a 1 semaine</p>
-          </div>
-
-          <div class="flex items-center gap-md shrink-0 sm:pt-xs">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-lg rounded border border-navy bg-transparent text-navy font-label text-label-lg hover:bg-navy-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-lg">Voir l'offre</span>
-            </button>
-            <button type="button" data-save-offer data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted">Enregistrer</button>
-          </div>
-        </article>
-
+        <div class="flex items-center gap-md shrink-0"><button type="button" class="h-10 px-lg rounded border border-navy text-navy font-label text-label-lg">Voir l'offre</button><button type="button" data-save-offer class="font-label text-label-md text-navy underline underline-offset-4">Enregistrer</button></div>
+      </article>
+      {% else %}
+      <p class="py-lg font-body text-body-md text-navy-muted">Aucune offre disponible pour le moment.</p>
+      {% endfor %}
+    </section>
+    <aside class="flex flex-col gap-md">
+      <section class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-ink">Compétences les plus demandées</h2>
+        <ul class="divide-y divide-navy-16 border-t border-navy-16">
+          {% for skill in skills | default(['Python', 'SQL', 'Spark', 'Power BI', 'Git']) %}<li class="py-sm flex items-center justify-between gap-sm"><span class="font-label text-label-md text-ink">{{ skill }}</span><span class="font-body text-body-sm text-success">Dans ton plan</span></li>{% endfor %}
+        </ul>
       </section>
-
-      <!-- Right Column (300 px): Most Requested Skills Card + Disclaimer -->
-      <aside class="flex flex-col gap-md">
-        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col gap-md">
-          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-ink">Compétences les plus demandées</h2>
-
-          <ul class="divide-y divide-navy-16 border-t border-navy-16">
-            <li class="py-sm flex items-center justify-between gap-sm">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Python</span>
-              <span class="inline-flex items-center gap-xs text-success shrink-0">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Dans ton plan</span>
-              </span>
-            </li>
-            <li class="py-sm flex items-center justify-between gap-sm">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-ink">SQL</span>
-              <span class="inline-flex items-center gap-xs text-success shrink-0">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Dans ton plan</span>
-              </span>
-            </li>
-            <li class="py-sm flex items-center justify-between gap-sm">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Spark</span>
-              <span class="inline-flex items-center gap-xs text-navy-muted shrink-0">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Pas encore planifié</span>
-              </span>
-            </li>
-            <li class="py-sm flex items-center justify-between gap-sm">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Power BI</span>
-              <span class="inline-flex items-center gap-xs text-navy-muted shrink-0">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Pas encore planifié</span>
-              </span>
-            </li>
-            <li class="py-sm flex items-center justify-between gap-sm">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Git</span>
-              <span class="inline-flex items-center gap-xs text-success shrink-0">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
-                <span data-design-text-token="body-sm" class="font-body text-body-sm">Dans ton plan</span>
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">
-          Offres issues de recherches web. Vérifie sur le site d'origine.
-        </p>
-      </aside>
-
-    </div>
-
-  </main>
+      <p class="font-body text-body-sm text-navy-muted">Offres issues de recherches web. Vérifie sur le site d'origine.</p>
+    </aside>
+  </div>
+</main>
 {% endblock %}

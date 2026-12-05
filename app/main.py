@@ -3,6 +3,8 @@
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from contextlib import asynccontextmanager
+from app.db import init_db
 
 from app.config import STATIC_DIR
 from app.routers import (
@@ -17,7 +19,13 @@ from app.routers import (
     quiz,
 )
 
-app = FastAPI(title="RYTHME")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="RYTHME", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 app.include_router(auth.router)

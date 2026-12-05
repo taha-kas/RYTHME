@@ -9,7 +9,7 @@
 
     <!-- Page Title & Date -->
     <header class="flex flex-col gap-xs">
-      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Bonjour Zaynab</h1>
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink">Bonjour {{ student_name | default('Zaynab') }}</h1>
       <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-navy-muted">Samedi 5 décembre</p>
     </header>
 
@@ -18,7 +18,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-navy-16">
         <div class="pb-md md:pb-0 md:pr-lg flex flex-col gap-xs">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Progression</span>
-          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-ink tabular-nums">68 %</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-ink tabular-nums">{{ progression | default(68) }} %</span>
         </div>
 
         <div class="py-md md:py-0 md:px-lg flex flex-col gap-xs">
@@ -41,11 +41,42 @@
       </div>
     </section>
 
+    {% if tree_enabled and branches is defined %}
+    <section aria-labelledby="learning-tree-title" class="pt-xl border-t border-navy-16 flex flex-col gap-md">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h2 id="learning-tree-title" class="font-headline text-headline-md text-ink">{{ tree_title | default('Parcours de formation') }}</h2>
+          <p class="font-body text-body-sm text-navy-muted">Chaque branche suit un module. Les pousses signalent une activité commencée; une branche fleurit quand un acquis est vérifié.</p>
+        </div>
+        <form method="post" action="/parcours/arbre"><input type="hidden" name="enabled" value="false"><button type="submit" class="font-label text-label-md text-navy underline underline-offset-4">Masquer l’arbre</button></form>
+      </div>
+      <ol aria-label="Branches du parcours" class="border-y border-navy-16 divide-y divide-navy-16">
+        {% for branch in branches %}
+        <li class="py-sm grid grid-cols-[32px_1fr_auto] gap-md items-center">
+          <span aria-hidden="true" class="relative self-stretch border-l-2 border-navy-16 ml-sm"><span class="absolute left-0 top-1/2 w-3 border-t-2 border-navy-16"></span><span class="absolute left-[-5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full border border-navy {{ 'bg-success' if branch.verified else ('bg-amber' if branch.growing else 'bg-surface') }}"></span></span>
+          <div class="flex flex-col gap-xs"><span class="font-label text-label-md text-ink">{{ branch.name }}</span><span class="font-body text-body-sm text-navy-muted">{{ branch.explanation }}</span></div>
+          <span class="font-label text-label-sm text-navy">{{ branch.mark }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% elif branches is defined %}
+    <section class="pt-md border-t border-navy-16"><form method="post" action="/parcours/arbre" class="flex items-center justify-between gap-md"><p class="font-body text-body-sm text-navy-muted">L’arbre de progression est masqué.</p><input type="hidden" name="enabled" value="true"><button type="submit" class="font-label text-label-md text-navy underline underline-offset-4">Afficher l’arbre</button></form></section>
+    {% endif %}
+
     <!-- Section: Aujourd'hui -->
     <section class="flex flex-col gap-md">
       <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Aujourd'hui</h2>
 
       <ol class="border-t border-navy-16 divide-y divide-navy-16">
+        {% if today_events is defined %}
+          {% for event in today_events %}
+        <li class="py-md grid grid-cols-[120px_1fr] gap-lg items-baseline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">{{ event.start.strftime('%H:%M') }}–{{ event.end.strftime('%H:%M') }}</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-ink">{{ event.title }}</span>
+        </li>
+          {% endfor %}
+        {% else %}
         <li class="py-md grid grid-cols-[120px_1fr] gap-lg items-baseline">
           <span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">10:00–12:00</span>
           <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Python pour la data, chapitre 3 (autoformation)</span>
@@ -58,6 +89,7 @@
           <span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">17:00</span>
           <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Quiz Python, 20 min</span>
         </li>
+        {% endif %}
       </ol>
     </section>
 
@@ -65,12 +97,19 @@
     <section class="pt-xl border-t border-navy-16 flex flex-col gap-md">
       <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">À valider</h2>
 
+      {% if pending_proposals is defined and pending_proposals %}
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-ink">{{ pending_proposals[0].payload.title }}</p>
+        <a href="/plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg">Voir et valider</a>
+      </div>
+      {% else %}
       <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
         <p data-design-text-token="body-md" class="font-body text-body-md text-ink">Ton plan de la semaine prochaine est prêt</p>
         <a href="/plan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-10 px-lg rounded bg-navy text-on-navy font-label text-label-lg hover:bg-navy-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface shrink-0 transition-colors duration-state-change ease-state-change">
           <span data-design-text-token="label-lg">Voir et valider</span>
         </a>
       </div>
+      {% endif %}
     </section>
 
     <!-- Section: Continuer -->
@@ -80,16 +119,16 @@
       <div data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-navy-16 rounded p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
         <div class="flex-1 flex flex-col gap-sm min-w-0">
           <div class="flex items-center justify-between gap-md">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">Python pour la data, chapitre 3</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted tabular-nums">45 %</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink">{{ focus_module.name if focus_module else 'Python pour la data' }}, chapitre 3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted tabular-nums">{{ focus_module.progress if focus_module else 45 }} %</span>
           </div>
-          {% set progress_value = 45 %}
+          {% set progress_value = focus_module.progress if focus_module else 45 %}
           {% set progress_label = 'Progression du chapitre 3' %}
           {% set progress_bar_color = 'bg-amber' %}
           {% include "partials/progress_bar.html" %}
         </div>
 
-        <a href="/cours/1/chapitre/3" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted shrink-0">Reprendre</a>
+        <a href="/cours/{{ focus_module.id if focus_module else 1 }}/chapitre/3" data-design-text-token="label-md" class="font-label text-label-md text-navy underline underline-offset-4 hover:text-navy-muted shrink-0">Reprendre</a>
       </div>
     </section>
 

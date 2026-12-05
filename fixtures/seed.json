@@ -1,0 +1,54 @@
+{
+  "student": {
+    "name": "Zaynab El Amrani",
+    "email": "zaynab.demo@rythme.local",
+    "program": "Big Data",
+    "school": "ENSA Berrechid",
+    "commute_mode": "bus",
+    "commute_minutes": 35,
+    "extracurricular": {"activities": ["Club data"]},
+    "internship_need": {"duration": "2 mois", "type": "Stage d'été", "city": "Casablanca"},
+    "availability": {"weekdays": ["lundi", "mardi", "mercredi", "jeudi", "vendredi"], "sunday_rest": true}
+  },
+  "documents": [
+    {"kind": "schedule", "path": "demo/emploi-du-temps.pdf", "status": "ready", "extracted": {"semester": 1}},
+    {"kind": "curriculum", "path": "demo/programme.pdf", "status": "ready", "extracted": {"program": "Big Data"}},
+    {"kind": "course", "path": "demo/python.md", "status": "ready", "extracted": {"module": "Python pour la data"}}
+  ],
+  "modules": [
+    {"key": "python", "name": "Python pour la data", "semester": 2, "origin": "self_study", "priority": 1, "progress": 45,
+      "chapters": [
+        {"n": 1, "title": "Bases et types", "markdown": "Les types de base permettent de représenter les données du programme.", "status": "done", "exercises": [{"prompt": "Identifier le type d'une valeur numérique.", "topic": "types", "status": "done"}], "progress_events": [{"source": "declared", "confidence": 0.8, "note": "Chapitre déclaré terminé"}]},
+        {"n": 2, "title": "Listes et dictionnaires", "markdown": "Les listes ordonnent les éléments; les dictionnaires associent une clé à une valeur.", "status": "done", "exercises": [{"prompt": "Créer un dictionnaire de notes.", "topic": "dictionnaires", "status": "done"}], "progress_events": [{"source": "detected", "confidence": 1.0, "note": "Lecture du chapitre"}]},
+        {"n": 3, "title": "Compréhensions de listes", "markdown": "Une compréhension de liste construit une nouvelle liste depuis une séquence.", "status": "in_progress", "exercises": [{"prompt": "Filtrer les notes supérieures à dix.", "topic": "conditions", "status": "done"}, {"prompt": "Convertir des valeurs avec une compréhension.", "topic": "conversion", "status": "in_progress"}], "progress_events": [{"source": "detected", "confidence": 1.0, "note": "Lecture du cours"}]},
+        {"n": 4, "title": "Fonctions pures", "markdown": "Une fonction pure renvoie le même résultat pour les mêmes entrées.", "status": "todo", "exercises": [], "progress_events": []},
+        {"n": 5, "title": "Fichiers et JSON", "markdown": "JSON permet d'échanger des données structurées.", "status": "todo", "exercises": [], "progress_events": []}
+      ]
+    },
+    {"key": "stats", "name": "Probabilités et statistiques", "semester": 1, "origin": "school", "priority": 2, "progress": 75, "chapters": []},
+    {"key": "db", "name": "Bases de données avancées", "semester": 1, "origin": "school", "priority": 2, "progress": 60, "chapters": []},
+    {"key": "algo", "name": "Algorithmique", "semester": 1, "origin": "school", "priority": 2, "progress": 50, "chapters": []},
+    {"key": "net", "name": "Réseaux", "semester": 1, "origin": "school", "priority": 3, "progress": 30, "chapters": []},
+    {"key": "sys", "name": "Systèmes d'exploitation", "semester": 1, "origin": "school", "priority": 3, "progress": 55, "chapters": []}
+  ],
+  "quizzes": [
+    {"module_key": "python", "title": "Compréhensions de listes", "topic": "Python", "attempt": {"score": 75, "answers": [true, true, false, true, true, true, false, true], "weak_topics": ["Clause if / else dans une compréhension", "Générateurs ou listes en compréhension"], "passed": true, "created_at": "2026-12-04T16:00:00"}}
+  ],
+  "plan_events": [
+    {"type": "self_study", "title": "Python pour la data, chapitre 3 (autoformation)", "start": "2026-12-05T10:00:00", "end": "2026-12-05T12:00:00", "module_key": "python", "status": "planned"},
+    {"type": "review", "title": "Exercices Python", "start": "2026-12-05T14:00:00", "end": "2026-12-05T15:30:00", "module_key": "python", "status": "planned"},
+    {"type": "review", "title": "Quiz Python, 20 min", "start": "2026-12-05T17:00:00", "end": "2026-12-05T17:20:00", "module_key": "python", "status": "planned"}
+  ],
+  "plan_version": {"version": 1, "status": "accepted", "created_at": "2026-12-01T09:00:00"},
+  "offers": [
+    {"title": "Stagiaire Data Analyst", "company": "Atlas Data", "city": "Casablanca", "duration": "2 mois", "type": "Stage d'été", "compatibility": 82, "source": "Rekrute"},
+    {"title": "Stagiaire Data Engineer", "company": "Banque Horizon", "city": "Casablanca", "duration": "2 mois", "type": "Stage d'été", "compatibility": 78, "source": "LinkedIn"},
+    {"title": "Stage BI et reporting", "company": "Cap Télécom", "city": "Rabat", "duration": "2 mois", "type": "Stage d'été", "compatibility": 74, "source": "Stagiaire.ma"},
+    {"title": "Stage Data Science", "company": "Sahel Énergie", "city": "Casablanca", "duration": "2 mois", "type": "Stage d'été", "compatibility": 71, "source": "LinkedIn"},
+    {"title": "Stage Analyse de données", "company": "Médina Retail", "city": "Casablanca", "duration": "2 mois", "type": "Stage d'été", "compatibility": 68, "source": "Rekrute"}
+  ],
+  "skills": ["Python", "SQL", "Spark", "Power BI", "Git"],
+  "proposals": [{"kind": "plan", "payload": {"title": "Plan de la semaine prochaine", "reason": "Le plan est prêt à être consulté."}, "status": "pending", "created_at": "2026-12-05T09:00:00"}],
+  "projects": [{"title": "Analyse de données", "goal": "Explorer un jeu de données avec Python.", "dependencies": ["Python"], "milestones": [{"title": "Lire les données", "status": "todo"}], "deadline": "2027-01-15", "status": "proposed"}],
+  "incidents": [], "jobs": [], "usage_logs": []
+}
